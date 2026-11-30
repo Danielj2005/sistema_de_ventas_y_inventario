@@ -17,7 +17,7 @@
 <!-- Template Main CSS File -->
 <link href="assets/css/style.css" rel="stylesheet">
 
-<script type="text/javascript" src="./js/tailwind.min.js" ></script>
+<script type="text/javascript" src="./js/libraries/tailwind.min.js" ></script>
 <script type="text/javascript">
     tailwind.config = {
         darkMode: 'class',
@@ -72,7 +72,7 @@ $configuracion = ['iva' => config_model::obtener_dato('porcentaje_iva'),
     const IVA = <?= $configuracion['iva'] / 100 ?> ;
     const PORCENTAJE_GANANCIA = <?= $configuracion['ganancia'] / 100 ?>;
     // url de la api del router
-    const URL_API = "../include/api.php";
+    const URL_API = "../api.php";
 
 
     // Se ejecuta al instante antes de pintar el body

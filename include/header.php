@@ -26,7 +26,7 @@
     <ul class="flex items-center gap-4 m-0 p-0 list-none">
 
       <li class="relative">
-          <a id="lightModeButton" class="w-full group shadow-md hover:shadow-amber-500 bg-gray-700/80 dark:bg-slate-500 transition px-3 py-2 rounded-lg mx-3 cursor-pointer flex items-center justify-center">
+          <a id="lightModeButton" class="w-full group shadow-md bg-gray-700/80 dark:bg-slate-500 transition px-3 py-2 rounded-full mx-3 cursor-pointer flex items-center justify-center">
               <i class="bi bi-sun-fill navicon rounded-full text-amber-400"></i> 
           </a>
       </li>
