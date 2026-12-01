@@ -38,8 +38,8 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
     ?>
     <main id="main" class="p-4 sm:p-6 lg:p-8 mt-16 transition-all duration-300">
       <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de Control </h1>
-        <p class="text-sm text-gray-500 dark:text-slate-400 mt-1">Resumen de la actividad y ventas del día.</p>
+        <h1 class="mb-2 text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de Control </h1>
+        <span class="text-md font-bold rounded-2xl text-white  py-2 px-3 bg-emerald-700 dark:text-slate-400 mt-1">Resumen de la actividad y ventas del día.</span>
       </div> 
 
       <section class="space-y-6">
@@ -51,13 +51,12 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
           <div class="bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 border border-gray-100 dark:border-slate-700/60 p-6 transition-all hover:shadow-2xl">
             <div class="flex items-center justify-between mb-4">
               <span class=" font-medium text-gray-500 dark:text-slate-400">Total Ventas en Dólares</span>
+            </div>
+            <div class="flex items-start gap-2">
               <div class="p-2.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl">
+                <span class="w-full px-4 py-2 md font-bold"><?= ($total_hoy_dolar == "") ? 0 : modeloPrincipal::number_format_prices($total_hoy_dolar) ?></span>
                 <i class="bi bi-currency-dollar text-xl"></i>
               </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-              <input type="text" class="w-full bg-gray-50 dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 rounded-xl px-4 py-2 md font-bold text-gray-800 dark:text-white focus:outline-none cursor-default" disabled id="TotalUSD" readOnly value="<?= ($total_hoy_dolar == "") ? 0 : modeloPrincipal::number_format_prices($total_hoy_dolar) ?>">
-              <span class="text-md font-semibold text-gray-400 dark:text-slate-500">$</span>
             </div>
           </div>
 
@@ -115,7 +114,7 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
       include_once "./modal/plantillaModalCustom.php";
 
       include_once "../include/footer.php";
-      include_once "../include/scripts_include.php";
+      include_once "./inc/scripts_include.php";
       
       model_user::validar_sesion_activa($id_usuario);
       
