@@ -8,8 +8,6 @@ $id_usuario = $_SESSION['id_usuario']; // se obtiene el id del usuario
 // validación para verificar que el usuario inicio sesion de manera correcta
 model_user::verificar_intento_de_acceso_al_sistema();
 
-// include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen los modelos necesarios para la vista
-
 $primer_inicio = $_SESSION['primer_inicio'];
 
 if($primer_inicio == '1' || $_SESSION['dataUsuario']["primer_inicio"] == '1'){
@@ -69,144 +67,22 @@ if ($permiso_productos) {  ?>
                 <section class="section dashboard">
                     <div class="row m-0"> 
 
-                        <?php if ($categoria || $presentacion > 0 || $marca > 0) : ?>
-
-                            <!-- listado de Categoría -->
-
-                            <div id="card_gestion_productos" class="col-12 mb-3 pagetitle text-center row m-0 p-0 justify-content-around">
-
-                                <?php if ($categoria): ?>
-
-                                    <div class="text-center col-12 col-md-3 fs-4 card bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 ">
-                                        <h3 class="text-center mt-2 titulosH text-md dark:text-slate-500 mb-4">Categorías</h3>
-                                        <div class="flex flex-wrap gap-6 justify-center">
-
-                                        <?php if ($r_categoria == 1): ?>
-
-                                            <div class="text-center">
-                                                <button 
-                                                    modal="registrarCategoria" 
-                                                    type="button" 
-                                                    data-bs-toggle="modal" 
-                                                    data-bs-target="#modal" 
-                                                    class="rounded-2xl btn_modal btn btn-success">
-                                                    <i class="bi bi-plus"></i> Añadir
-                                                </button>
-                                            </div>
-
-                                        <?php endif; if ($l_categoria == 1 ): ?>
-
-                                            <div class="text-center">
-                                                <button 
-                                                    modal="listaCategoria" 
-                                                    id="btn_ver_listas_categoria" 
-                                                    type="button" 
-                                                    class="rounded-2xl btn_modal btn btn btn-secondary" 
-                                                    data-bs-toggle="modal" 
-                                                    data-bs-target="#modal">
-                                                    <i class="bi bi-list-task"></i> Lista
-                                                </button>
-                                            </div>
-
-                                        <?php endif; ?>
-                                        </div>   
-                                    </div>   
-
-                                <?php endif; if ($presentacion): ?>
-
-                                    <div id="" class="text-center col-12 col-md-4 fs-4  card bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 ">
-                                        <h3 class=" text-center mt-2 titulosH text-md dark:text-slate-500 mb-4">Presentaciones</h3>
-
-                                        <div class="flex flex-wrap gap-6 justify-center">
-                                            <?php if ($r_presentacion == 1): ?>
-
-                                                <div class="text-center mb-2">
-                                                    <button 
-                                                        modal="registrarPresentacion" 
-                                                        data-bs-toggle="modal" 
-                                                        data-bs-target="#modal" 
-                                                        type="button" 
-                                                        class="rounded-2xl mb-2 btn_modal btn btn-success"> <i class="bi bi-plus"></i> Añadir
-                                                    </button>
-                                                </div>
-
-                                            <?php endif;  if ($l_presentacion == 1): ?>
-                                                
-                                                <div class="text-center mb-2">
-                                                    <button 
-                                                        modal="listaPresentacion" 
-                                                        id="btn_ver_listas_presentacion" 
-                                                        type="button" 
-                                                        class="rounded-2xl btn_modal btn btn btn-secondary" 
-                                                        data-bs-toggle="modal" 
-                                                        data-bs-target="#modal"> <i class="bi bi-list-task"></i> Lista
-                                                    </button>
-                                                </div>
-
-                                            <?php endif; ?>
-                                        </div>  
-                                    </div>   
-
-                                <?php endif; if ($r_marca || $l_marca ): ?>
-
-                                    <div id="" class="text-center col-12 col-md-3 fs-4 card bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 ">
-                                        <h3 class="text-center mt-2 titulosH text-md dark:text-slate-500 mb-4">Marcas</h3>
-                                        
-                                        <div class="flex flex-wrap gap-6 justify-center">
-                                            <?php if ($r_marca == 1): ?>
-
-
-                                                <div class="text-center mb-2">
-                                                    <button 
-                                                        modal="registrarMarca" 
-                                                        type="button" 
-                                                        data-bs-toggle="modal" 
-                                                        data-bs-target="#modal" 
-                                                        class="rounded-2xl mb-2 btn_modal btn btn-success"> <i class="bi bi-plus"></i> Añadir
-                                                    </button>
-                                                </div>
-
-                                            <?php endif; if ($l_marca == 1 ): ?>
-                                                
-                                                <div class="text-center mb-2">
-                                                    <button 
-                                                        modal="listaMarca" 
-                                                        id="btn_ver_listas_marca" 
-                                                        type="button" 
-                                                        class="rounded-2xl btn_modal btn btn btn-secondary" 
-                                                        data-bs-toggle="modal" 
-                                                        data-bs-target="#modal"> <i class="bi bi-list-task"></i> Lista
-                                                    </button>
-                                                </div>
-
-                                            <?php endif; ?>
-                                        </div>
-                                    </div>
-
-                                <?php endif; ?>              
-                            </div>
-                        <?php endif; ?>
+                        <?php include_once "./inc/products/cards_gestion_productos.php"; ?>
 
                         <!-- registro y listado de productos -->
 
                         <div class="col-12 mb-3 pagetitle text-center">
                             <div class="card bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 ">
                                 <div class="card-body row p-3">
-                                    
-                                    <?php if ($r_productos && $l_productos): ?>
+                                
+                                    <div class="setCol col-md-6 text-center col-md-4 col-12 mb-3">
+                                        <button id="btn-toggle" onclick="toggle()" type="button" class="rounded-2xl col-12 btn btn-success">
+                                            <i class="bi bi-plus-circle"></i> Registrar Productos </button>
+                                    </div>
 
-                                        <div class="setCol col-md-6 text-center col-md-4 col-12 mb-3">
-                                            <button id="btn-toggle" onclick="toggle()" type="button" class="rounded-2xl col-12 btn btn-success">
-                                                <i class="bi bi-plus-circle"></i> Registrar Productos </button>
-                                        </div>
-
-                                    <?php endif;  if ($r_productos == 1 ): ?>
-                                        
-                                            <div class="tableRegisterProducts text-center col-12 col-md-4 mb-3 <?= $l_productos == 0 ? 'col-md-6' : 'd-none'?> ">
-                                                <button type="button" id="btn_add_card_product" class="rounded-2xl col-12 btn btn-success bi bi-plus-circle">&nbsp;Agregar a la Lista de Producto</button>
-                                            </div>
-
-                                    <?php endif; ?>
+                                    <div class="tableRegisterProducts text-center col-12 col-md-4 mb-3 <?= $l_productos == 0 ? 'col-md-6' : 'd-none'?> ">
+                                        <button type="button" id="btn_add_card_product" class="rounded-2xl col-12 btn btn-success bi bi-plus-circle">&nbsp;Agregar a la Lista de Producto</button>
+                                    </div>
 
                                     <div class="setCol text-center col-12 col-md-4 mb-2 <?= $r_productos == 0 ? 'col-md-12' : 'col-md-6'?>">
                                         <div class="col-12 dropdown">
@@ -214,7 +90,6 @@ if ($permiso_productos) {  ?>
                                                 <i class="bi bi-file-text"></i>
                                                 <span>Exportar Lista (.PDF)</span>
                                             </button>
-
                                             <ul class="dropdown-menu">
                                                 <li> <hr class="dropdown-divider"> </li>
                                                 <li class="p-2 text-center">
@@ -262,9 +137,10 @@ if ($permiso_productos) {  ?>
                                     </div>
                                     <?php if ($l_productos == 1 ): ?>
 
-                                        <div id="tableListProducts" class="justify-content-between align-items-center table table-responsive  dark:text-slate-500">
-                                            <table class="table example mb-3" id="example">
-        <thead class=" dark:bg-[#fff] ">                                                    <tr>
+                                        <div id="tableListProducts" class=" dark:text-slate-300 table-responsive">
+                                            <table class="dark:bg-[#fff] table-hover  border-1 pb-3 border-b-slate-400 border-t-slate-400 border-l-slate-400 border-r-slate-400  rounded-2xl table mb-3 table-responsive" id="example">
+                                                <thead>                                                    
+                                                    <tr>
                                                         <th class="col text-center" scope="col">N.º</th>
                                                         <th class="col text-center" scope="col">Producto</th>
                                                         <th class="col text-center" scope="col">Stock</th>
@@ -273,7 +149,7 @@ if ($permiso_productos) {  ?>
                                                         <th class="col text-center" scope="col">Editar</th>
                                                     </tr>
                                                 </thead>
-        <tbody class=" dark:bg-[#fff] ">
+                                                <tbody>
                                                     <?php producto_model::lista(); ?>  
                                                 </tbody>
                                             </table>
@@ -365,7 +241,7 @@ if ($permiso_productos) {  ?>
             </main>
 
             <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-            <script src="./js/scanQr.js" type="text/javascript"></script>
+            <script src="./js/libraries/scanQr.js" type="text/javascript"></script>
 
             <script type="text/javascript">
 
@@ -416,10 +292,8 @@ if ($permiso_productos) {  ?>
             <?php 
                 include_once "./modal/plantillaModalCustom.php"; 
                 
-                // se incluye el footer / pie de pagina a la vista
-                include_once "../include/footer.php";
                 // se incluyen los script de javascript a la vista 
-                include_once "../include/scripts_include.php"; 
+                include_once "./inc/scripts_include.php"; 
             
                 model_user::validar_sesion_activa($id_usuario);
         

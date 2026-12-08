@@ -22,7 +22,7 @@ $_SESSION["intentos_sesion"] = 1;
 		<link rel="stylesheet" type="text/css" href="vista/css/sweetalert2.min.css">
 		<link rel="stylesheet" type="text/css" href="vista/css/login.css">
 		
-		<script type="text/javascript" src="./vista/js/tailwind.min.js" ></script>
+		<script type="text/javascript" src="./vista/js/libraries/tailwind.min.js" ></script>
 		<script type="text/javascript">
 			// Se ejecuta al instante antes de pintar el body
 			const savedTheme = localStorage.getItem('theme') ?? 'dark';
@@ -140,10 +140,10 @@ $_SESSION["intentos_sesion"] = 1;
 			</div>
 		</div>
 		
-		<script type="text/javascript" src="vista/js/jquery-3.6.0.min.js"></script>
-		<script type="text/javascript" src="vista/js/bootstrap.min.js"></script>
-		<script src="vista/js/SendForm.js"></script>
-		<script src="vista/js/sweetalert2.min.js"></script>
-		<script src="vista/js/hiddeInput.js"></script>
+		<script type="text/javascript" src="vista/js/libraries/jquery-3.6.0.min.js"></script>
+		<script type="text/javascript" src="vista/js/bootstrap/bootstrap.min.js"></script>
+		<script type="text/javascript" src="vista/js/SendForm.js"></script>
+		<script type="text/javascript" src="vista/js/libraries/sweetalert2.min.js"></script>
+		<script type="text/javascript" src="vista/js/hiddeInput.js"></script>
 	</body>
 </html>

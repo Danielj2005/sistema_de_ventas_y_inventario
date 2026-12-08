@@ -77,7 +77,7 @@ class producto_model extends modeloPrincipal {
             INNER JOIN presentacion AS PS ON PS.id = P.id_presentacion
             INNER JOIN representacion AS R ON R.id = PS.id_representacion
             INNER JOIN marca AS M ON M.id = P.id_marca
-            ORDER BY P.stock_actual DESC
+            ORDER BY P.stock_actual
         ");
 
         modeloPrincipal::verificar_consulta($consul,'producto'); // se verifica si la consulta fue exitosa
