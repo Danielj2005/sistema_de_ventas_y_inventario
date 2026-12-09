@@ -39,7 +39,7 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
     <main id="main" class="p-4 sm:p-6 lg:p-8 mt-16 transition-all duration-300">
       <div class="mb-6">
         <h1 class="mb-2 text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de Control </h1>
-        <span class="text-md font-bold rounded-2xl text-white py-2 px-3 bg-emerald-600 dark:text-slate-400 mt-1">Resumen de la actividad y ventas del día.</span>
+        <span class="text-sm font-bold rounded-2xl text-white py-2 px-3 bg-emerald-600 dark:text-slate-400 mt-1">Resumen de la actividad y ventas del día.</span>
       </div> 
 
       <section class="space-y-6">

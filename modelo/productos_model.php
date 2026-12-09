@@ -562,14 +562,11 @@ class producto_model extends modeloPrincipal {
             <td class="text-center">
                 <div class="col-12 mb-3 input-group">
                     <button type="button" id="startButton" class="bi-qr-code-scan input-group-text"></button>
-                    <input type="text" minlength="2" maxlength="13" class="form-control" name="code[]" id="code<?= $rand ?>" placeholder="Escribe el código del producto" autocomplete="off">
+                    <input type="text" minlength="2" maxlength="13" class="form-control form-control-sm" name="code[]" id="code<?= $rand ?>" placeholder="Escribe el código del producto" autocomplete="off">
                 </div>
-            </td>
-
-            <td class="text-center">
                 <div class="col-12 mb-3">
-                    <input type="text" class="form-control mb-3" list="Nombre_dataList_<?= $rand ?>" name="nombre_producto[]" id="input_nombre_producto2" placeholder="Escribe el nombre" autocomplete="off">
-
+                    <input type="text" class="form-control-sm form-control mb-3" list="Nombre_dataList_<?= $rand ?>" name="nombre_producto[]" id="input_nombre_producto2" placeholder="Escribe el nombre" autocomplete="off">
+    
                     <datalist id="Nombre_dataList_<?= $rand ?>">
                         <?php self::options_nombres_productos(); ?> 
                     </datalist>
@@ -577,26 +574,39 @@ class producto_model extends modeloPrincipal {
             </td>
             <td class="text-center">
                 <div class="col-12 mb-3">
-                    <select class="form-select mb-3" name="marcas[]" id="marca_<?= $rand ?>">
-                        <option selected disabled>Selecciona una opción</option>
+                    <select class="form-select form-select-sm mb-3" name="marcas[]" id="marca_<?= $rand ?>">
+                        <option selected disabled>Selecciona una marca</option>
                         <?php marca_model::optionsId(); ?> 
                     </select>
                 </div>
-            </td>
-            <td class="text-center">
                 <div class="col-12 mb-3">
-                    <select class="form-select mb-3" name="presentacion[]" id="presentacion<?= $rand ?>">
-                        <option selected disabled>Selecciona una opción</option>
+                    <select class="form-select form-select-sm mb-3" name="presentacion[]" id="presentacion<?= $rand ?>">
+                        <option selected disabled>Selecciona una presentación</option>
                         <?php presentacion_model::optionsId(); ?>
                     </select>
                 </div>
             </td>
             <td class="text-center">
                 <div class="col-12 mb-3">
-                    <select class="form-select mb-3" name="categoria[]" id="categoria<?= $rand ?>">
-                        <option selected disabled>Selecciona una opción</option>
+                    <select class="form-select form-select-sm mb-3" name="categoria[]" id="categoria<?= $rand ?>">
+                        <option selected disabled>Selecciona una categoría</option>
                         <?php category_model::optionsId(); ?>
                     </select>
+                </div>
+                <div class="col-12 mb-3">
+                    <input type="number" min="1" max="100000" class="form-control-sm form-control" name="cantidad[]" id="cantidad<?= $rand ?>" placeholder="Escribe la cantidad" autocomplete="off">
+    
+                </div>
+            </td>
+            <td class="text-center">
+                
+                <div class="text-secondary fw-bold mb-1 row justify-content-center">
+                    
+                    <input type="text" minlength="1" maxlength="100" readonly class="w-75 bg-secondary-subtle form-control form-control-sm precio_unidad_bs text-end" name="precio_unidad_bs[]" placeholder="ingresa el costo unitario (Bs.)" id="precio_unidad_bs_" required>
+                </div>
+                <div class="text-secondary fw-bold mb-1 row justify-content-center">
+                    
+                    <input type="text" minlength="1" maxlength="10" readonly class="w-75 text-end bg-secondary-subtle input form-control form-control-sm" name="precio_venta_dolar[]" placeholder="ingresa el precio de venta ($)" id="precio_venta_dolar_" required>
                 </div>
             </td>
 

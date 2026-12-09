@@ -19,21 +19,6 @@ if($primer_inicio == '1' || $_SESSION['dataUsuario']["primer_inicio"] == '1'){
 
 $permiso_productos = modeloPrincipal::verificar_permisos_requeridos($_SESSION['permisosRequeridos']['producto']['productos']);
 
-$r_productos = modeloPrincipal::verificar_permisos_requeridos(['r_productos']);
-$l_productos = modeloPrincipal::verificar_permisos_requeridos(['l_productos']);
-
-$categoria = modeloPrincipal::verificar_permisos_requeridos(['r_categoria', 'l_categoria']);
-$r_categoria = modeloPrincipal::verificar_permisos_requeridos(['r_categoria']);
-$l_categoria = modeloPrincipal::verificar_permisos_requeridos(['l_categoria']);
-
-$presentacion = modeloPrincipal::verificar_permisos_requeridos(['r_presentacion','l_presentacion']);
-$r_presentacion = modeloPrincipal::verificar_permisos_requeridos(['r_presentacion']);
-$l_presentacion = modeloPrincipal::verificar_permisos_requeridos(['l_presentacion']);
-
-$marca = modeloPrincipal::verificar_permisos_requeridos(['r_marca', 'l_marca']);
-$r_marca = modeloPrincipal::verificar_permisos_requeridos(['r_marca']);
-$l_marca = modeloPrincipal::verificar_permisos_requeridos(['l_marca']);
-
 // se evalua que este rol tenga el acceso a esta vista
 if ($permiso_productos) {  ?>
 
@@ -62,7 +47,7 @@ if ($permiso_productos) {  ?>
                         <i class="bi bi-chevron-left"></i> 
                         <span>Volver al Panel Principal</span>
                     </a>
-                    <h1 class="text-center titulosH my-2 dark:text-slate-500">Gestión de Productos</h1>
+                    <h1 class="text-center text-xl my-2 dark:text-slate-500">Gestión de Productos</h1>
                 </div>
                 <section class="section dashboard">
                     <div class="row m-0"> 
@@ -74,7 +59,7 @@ if ($permiso_productos) {  ?>
                         <div class="col-12 mb-3 pagetitle text-center">
                             <div class="card bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 ">
                                 <div class="card-body row p-3">
-									<div class="flex items-center w-100 p-2 text-center gap-3">
+									<div class="flex flex-wrap items-center w-100 p-2 text-center gap-3">
                                         <button type="button" 
                                             class="rounded-2xl shadow-lg shadow-green-500/30 btn btn btn-success"
                                             data-bs-toggle="modal" 
@@ -124,7 +109,6 @@ if ($permiso_productos) {  ?>
 
                                     <hr>
                                     
-                                    <h3 id="titleModuleProducts" class="my-2 col-12 fs-3 titulosH  dark:text-slate-500"><?= $l_productos == 1 ? 'Inventario de Productos' : 'Registro de Productos'?></h3>
                                     <div class="my-3 col-12 text-start">
                                         <p class="text-secondary fs-6 fw-bold mb-1 card-title dark:border-b-slate-400">Productos de color: </p>
                                         <small class="flex flex-wrap gap-3 justify-center p-3 ">
@@ -133,7 +117,6 @@ if ($permiso_productos) {  ?>
                                             <span class=" dark:border-red-500 dark:bg-[#0000] dark:border  text-[0.9rem] px-3 rounded-2xl fw-bold bg-red-500  dark:text-red-500 text-[#fff]">Baja cantidad de stock (20 o menos)</span>
                                         </small>
                                     </div>
-                                    <?php if ($l_productos == 1 ): ?>
 
                                         <div id="tableListProducts" class=" dark:text-slate-300 table-responsive">
                                             <table class="dark:bg-[#fff] table-hover  border-1 pb-3 border-b-slate-400 border-t-slate-400 border-l-slate-400 border-r-slate-400  rounded-2xl table  mb-3 table-responsive" id="example">
@@ -152,85 +135,6 @@ if ($permiso_productos) {  ?>
                                                 </tbody>
                                             </table>
                                         </div>
-
-                                    <?php endif; if ($r_productos == 1 ): ?>
-                                        <form id="registrar_producto" action="../controlador/producto_controlador.php" method="post" class="<?= $l_productos == 0 ? '' : 'd-none'?> tableRegisterProducts text-start SendFormAjax row justify-content-around" autocomplete="off" data-type-form="save">
-                                            <input type="hidden" name="id_dolar" id="dolar" value="<?= modeloPrincipal::obtener_id_precio_dolar(); ?>">
-                                            <input type="hidden" name="modulo" value="Guardar">
-                                                
-                                            <div id="reader" style="display: none;"></div>
-
-                                            <div id="result"></div>
-
-                                            <div class="col-12 mb-1">
-                                                <div class="form-group">
-                                                    <p class="form-p">Los campos con <span style="color:#f00;">*</span> son obligatorios</p>
-                                                </div>
-                                            </div>
-
-                                            <div id="tableRegisterProducts" class="<?= $l_productos == 0 ? '' : 'd-none'?> table table-responsive">
-                                                <table class="table mb-3">
-                                                    <thead>
-                                                        <tr>
-                                                            <th class="col text-center" scope="col">Código<span style="color:#f00;"> * </span></th>
-                                                            <th class="col text-center" scope="col">Nombre <span style="color:#f00;"> * </span></th>
-                                                            <th class="col text-center" scope="col">Marca <span style="color:#f00;"> * </span></th>
-                                                            <th class="col text-center" scope="col">Presentación <span style="color:#f00;"> * </span></th>
-                                                            <th class="col text-center" scope="col">Categoría <span style="color:#f00;"> * </span></th>
-                                                            <th class="col text-center" scope="col">Quitar</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody id="tableProduct">
-                                                        <tr id="producto_1">
-
-                                                            <td class="col text-center">
-                                                                <div class="col-12 mb-3 input-group">
-                                                                    <button type="button" id="startButton" class="bi-qr-code-scan input-group-text"></button>
-                                                                    <input type="text" minlength="2" maxlength="13" class="form-control" name="code[]" id="code" placeholder="Escribe el código del producto" autocomplete="off">
-                                                                </div>
-                                                            </td>
-
-                                                            <td class="col text-center">
-                                                                <input type="text" class="form-control mb-3" list="datalist_nombre_productos" name="nombre_producto[]" id="input_nombre_producto2" placeholder="ingresa el nombre" autocomplete="off">
-                                                                <datalist id="datalist_nombre_productos">
-                                                                    <?php producto_model::options_nombres_productos(); ?> 
-                                                                </datalist>
-                                                            </td>
-
-                                                            <td class="col text-center">
-                                                                <select id="marcas_1" class="form-select mb-3" name="marcas[]" id="input_nombre_marca" >
-                                                                    <option selected disabled> Selecciona una opción</option>
-                                                                    <?php marca_model::optionsId(); ?>
-                                                                </select>
-                                                            </td>
-
-                                                            <td class="col text-center">
-                                                                <select id="presentacion_1" class="form-select mb-3" name="presentacion[]" id="input_nombre_presentacion">
-                                                                    <option selected disabled> Selecciona una opción</option>
-                                                                    <?php presentacion_model::optionsId(); ?>
-                                                                </select>
-                                                            </td>
-
-                                                            <td class="col text-center">
-                                                                <select id="categoria_1" class="form-select mb-3" name="categoria[]">
-                                                                    <option selected disabled> Selecciona una opción</option>
-                                                                    <?php category_model::optionsId(); ?>
-                                                                </select>
-                                                            </td>
-
-                                                            <td class="col text-center">
-                                                                <button type="button" onclick="document.getElementById(`producto_1`).remove();" class="btn btn-outline-danger bi bi-trash"></button>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </form>
-
-                                        <div class="tableRegisterProducts text-center <?= $l_productos == 0 ? '' : 'd-none'?> ">
-                                            <button type="submit" form="registrar_producto" class="btn btn-success bi bi-plus">&nbsp;Registrar Producto(s)</button>
-                                        </div>
-                                    <?php endif; ?>  
                                 </div>
                             </div>
                         </div>
@@ -256,34 +160,6 @@ if ($permiso_productos) {  ?>
                     }
                 };
 
-                const toggle = ()=> {
-                    const btnToggle = document.getElementById('btn-toggle');
-                    btnToggle.classList.toggle('btn-success');
-                    btnToggle.classList.toggle('btn-secondary');
-
-                    const titleBtn = [
-                        '<i class="bi bi-plus-circle"></i> Registrar Productos ',
-                        `<i class="bi bi-list-columns-reverse"></i> Ver lista `
-                    ];
-
-                    btnToggle.innerHTML = btnToggle.innerHTML == titleBtn[0] ? titleBtn[1] : titleBtn[0];
-
-                    document.getElementById('tableRegisterProducts').classList.toggle('d-none');
-                    document.getElementById('tableListProducts').classList.toggle('d-none');
-
-                    const titleRegister = "Registro de Productos";
-                    const titleList = "Inventario de Productos";
-                    const titleModule = document.getElementById('titleModuleProducts');
-                    
-                    titleModule.textContent == titleList ? titleModule.textContent = titleRegister : titleModule.textContent = titleList;
-
-                    document.querySelectorAll('.tableRegisterProducts').forEach(element => {
-                        element.classList.toggle('d-none');
-                    });
-                    document.querySelectorAll('.setCol').forEach(element => {
-                        element.classList.toggle('col-md-6');
-                    });
-                };
             
             </script>
             <script type="text/javascript" src="./js/products/add_to_list.js"></script>

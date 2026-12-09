@@ -76,7 +76,9 @@ class marca_model extends modeloPrincipal {
     public static function optionsId() {
         $consulta = modeloPrincipal::consultar("SELECT id, nombre FROM marca ORDER BY nombre");
         while ( $mostrar = mysqli_fetch_array($consulta)) { ?>
-            <option value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>"><?= $mostrar["nombre"]; ?></option>
+            <option value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
+                <?= $mostrar["nombre"]; ?>
+            </option>
         <?php }
     }
 
