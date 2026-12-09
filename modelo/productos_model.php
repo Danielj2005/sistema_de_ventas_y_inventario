@@ -1,5 +1,6 @@
 <?php
 
+
 class producto_model extends modeloPrincipal {
 
     public static function consultar_producto($fields) {
@@ -551,7 +552,7 @@ class producto_model extends modeloPrincipal {
     }
 
     // funcion para añadir productos a una entrada (compra)
-    public static function añadir_productos_para_registrar ($id) {
+    public static function añadir_productos_para_registrar () {
         
         $rand = rand(10000,50000);
         ?>

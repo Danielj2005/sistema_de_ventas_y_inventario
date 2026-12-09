@@ -79,14 +79,14 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
         <!-- Sección de Ventas Recientes -->
         <div class="bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 border border-gray-100 dark:border-slate-700/60 overflow-hidden">
 
-          <div class="p-6 mb-4 border-b border-gray-100 dark:border-slate-700/60 flex items-center justify-between">
+          <div class="p-2 mb-4 border-b border-gray-100 dark:border-slate-700/60 flex items-center justify-between">
             <h5 class="text-lg font-bold text-gray-800 dark:text-white flex items-center gap-2">
               <i class="bi bi-receipt text-blue-600 dark:text-blue-400"></i>
               Ventas Recientes
             </h5> 
           </div>
 
-          <div class="px-3 overflow-x-auto dark:text-slate-100">
+          <div class="px-3 mb-3 overflow-x-auto dark:text-slate-100">
             <table class="  w-full text-left border-collapse" id="example">
               <thead>
                 <tr class="bg-gray-50 dark:bg-slate-900/50 text-gray-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-gray-100 dark:border-slate-700/60">

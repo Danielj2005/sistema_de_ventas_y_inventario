@@ -74,19 +74,15 @@ if ($permiso_productos) {  ?>
                         <div class="col-12 mb-3 pagetitle text-center">
                             <div class="card bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 ">
                                 <div class="card-body row p-3">
-                                
-                                    <div class="setCol col-md-6 text-center col-md-4 col-12 mb-3">
-                                        <button id="btn-toggle" onclick="toggle()" type="button" class="rounded-2xl col-12 btn btn-success">
-                                            <i class="bi bi-plus-circle"></i> Registrar Productos </button>
-                                    </div>
-
-                                    <div class="tableRegisterProducts text-center col-12 col-md-4 mb-3 <?= $l_productos == 0 ? 'col-md-6' : 'd-none'?> ">
-                                        <button type="button" id="btn_add_card_product" class="rounded-2xl col-12 btn btn-success bi bi-plus-circle">&nbsp;Agregar a la Lista de Producto</button>
-                                    </div>
-
-                                    <div class="setCol text-center col-12 col-md-4 mb-2 <?= $r_productos == 0 ? 'col-md-12' : 'col-md-6'?>">
-                                        <div class="col-12 dropdown">
-                                            <button class="col-12 btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+									<div class="flex items-center w-100 p-2 text-center gap-3">
+                                        <button type="button" 
+                                            class="rounded-2xl shadow-lg shadow-green-500/30 btn btn btn-success"
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#addProduct">
+                                                <i class="bi bi-plus"></i> Registrar Productos 
+                                        </button>
+                                        <div class="dropdown">
+                                            <button class="rounded-2xl btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <i class="bi bi-file-text"></i>
                                                 <span>Exportar Lista (.PDF)</span>
                                             </button>
@@ -124,6 +120,8 @@ if ($permiso_productos) {  ?>
                                         </div>
                                     </div>
 
+                                    
+
                                     <hr>
                                     
                                     <h3 id="titleModuleProducts" class="my-2 col-12 fs-3 titulosH  dark:text-slate-500"><?= $l_productos == 1 ? 'Inventario de Productos' : 'Registro de Productos'?></h3>
@@ -138,7 +136,7 @@ if ($permiso_productos) {  ?>
                                     <?php if ($l_productos == 1 ): ?>
 
                                         <div id="tableListProducts" class=" dark:text-slate-300 table-responsive">
-                                            <table class="dark:bg-[#fff] table-hover  border-1 pb-3 border-b-slate-400 border-t-slate-400 border-l-slate-400 border-r-slate-400  rounded-2xl table mb-3 table-responsive" id="example">
+                                            <table class="dark:bg-[#fff] table-hover  border-1 pb-3 border-b-slate-400 border-t-slate-400 border-l-slate-400 border-r-slate-400  rounded-2xl table  mb-3 table-responsive" id="example">
                                                 <thead>                                                    
                                                     <tr>
                                                         <th class="col text-center" scope="col">N.º</th>
@@ -240,7 +238,7 @@ if ($permiso_productos) {  ?>
                 </section>
             </main>
 
-            <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+            <script src="./js/libraries/html5-qrcode.min.js" type="text/javascript"></script>
             <script src="./js/libraries/scanQr.js" type="text/javascript"></script>
 
             <script type="text/javascript">
@@ -288,18 +286,19 @@ if ($permiso_productos) {  ?>
                 };
             
             </script>
+            <script type="text/javascript" src="./js/products/add_to_list.js"></script>
 
             <?php 
                 include_once "./modal/plantillaModalCustom.php"; 
                 
                 // se incluyen los script de javascript a la vista 
                 include_once "./inc/scripts_include.php"; 
+                include_once "./inc/products/add_product.php"; 
             
                 model_user::validar_sesion_activa($id_usuario);
         
                 config_model::verificar_actualizacion_configuracion(); 
             ?>
-            <script src="./js/añadir_producto.js"></script>
         </body>
     </html>
 
