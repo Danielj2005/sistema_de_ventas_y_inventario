@@ -1,5 +1,7 @@
 <?php
 
+
+require_once "../../config/SERVER.php";
 include_once "../modelo/modeloPrincipal.php"; // se incluye el modelo principal
 
 include_once "../modelo/modelo_usuario.php";  // se incluye el modelo de usuario

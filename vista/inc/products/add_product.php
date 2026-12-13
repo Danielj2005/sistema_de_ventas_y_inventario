@@ -46,10 +46,11 @@
                         <table class="table table-hover table-responsive bg-[#fff] rounded-2xl pb-3 mb-3">
                             <thead>
                                 <tr>
-                                    <th class="col text-center" scope="col">Código y Nombre <span style="color:#f00;"> * </span></th>
-                                    <th class="col text-center" scope="col">Marca y Presentación<span style="color:#f00;"> * </span></th>
-                                    <th class="col text-center" scope="col">Categoría y Cantidad<span style="color:#f00;"> * </span></th>
-                                    <th class="col text-center" scope="col">Precio de venta ($) <span style="color:#f00;"> * </span></th>
+                                    <th class="col text-center" scope="col">Código <span style="color:#f00;"> * </span></th>
+                                    <th class="col text-center" scope="col">Nombre <span style="color:#f00;"> * </span></th>
+                                    <th class="col text-center" scope="col">Marca<span style="color:#f00;"> * </span></th>
+                                    <th class="col text-center" scope="col">Presentación<span style="color:#f00;"> * </span></th>
+                                    <th class="col text-center" scope="col">Categoría<span style="color:#f00;"> * </span></th>
                                     <th class="col text-center" scope="col">Quitar</th>
                                 </tr>
                             </thead>
@@ -62,6 +63,9 @@
                                             <input type="text" minlength="2" maxlength="13" class="form-control form-control-sm" name="code[]" id="code" placeholder="Escribe el código del producto" autocomplete="off">
                                         </div>
                                         
+                                    </td>
+                                    <td class="col text-center">
+
                                         <div class="col-12 mb-3">
                                             <input type="text" class="form-control mb-3 form-control-sm" list="datalist_nombre_productos" name="nombre_producto[]" id="input_nombre_producto2" placeholder="ingresa el nombre" autocomplete="off">
                                             <datalist id="datalist_nombre_productos">
@@ -74,13 +78,17 @@
                                         <div class="col-12 mb-3">
                                             <select class="form-select form-select-sm mb-3" name="marcas[]" id="marca">
                                                 <option selected disabled>Selecciona una marca</option>
-                                                <?php marca_model::optionsId(); ?> 
+                                                <?php marca_model::optionsValueId(); ?> 
                                             </select>
                                         </div>
+                                        
+                                    </td>
+                                    <td class="col text-center">
+
                                         <div class="col-12 mb-3">
                                             <select class="form-select form-select-sm mb-3" name="presentacion[]" id="presentacion">
                                                 <option selected disabled>Selecciona una presentación</option>
-                                                <?php presentacion_model::optionsId(); ?>
+                                                <?php presentacion_model::optionsValueId(); ?>
                                             </select>
                                         </div>
                                     </td>
@@ -88,26 +96,11 @@
                                         <div class="col-12 mb-3">
                                             <select class="form-select form-select-sm" name="categoria[]" id="categoria">
                                                 <option selected disabled>Selecciona una categoría</option>
-                                                <?php category_model::optionsId(); ?>
+                                                <?php category_model::optionsValueId(); ?>
                                             </select>
                                         </div>
-                                        <div class="col-12 mb-3">
-                                            <input type="number" min="1" max="100000" class="form-control form-control-sm" name="cantidad[]" id="cantidad" placeholder="Escribe la cantidad" autocomplete="off">
-    
-                                        </div>
+                                        
                                     </td>
-
-                                    <td class="col text-center">
-                                        <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                                            
-                                            <input type="text" minlength="1" maxlength="100" readonly class="w-75 bg-secondary-subtle form-control form-control-sm precio_unidad_bs text-end" name="precio_unidad_bs[]" placeholder="ingresa el costo unitario (Bs.)" id="precio_unidad_bs_" required>
-                                        </div>
-                                        <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                                            
-                                            <input type="text" minlength="1" maxlength="10" readonly class="w-75 text-end bg-secondary-subtle input form-control form-control-sm" name="precio_venta_dolar[]" placeholder="ingresa el precio de venta ($)" id="precio_venta_dolar_" required>
-                                        </div>
-                                    </td>
-
                                     <td class="col text-center">
                                         <button type="button" onclick="document.getElementById(`producto_1`).remove();" class="btn btn-outline-danger bi bi-trash"></button>
                                     </td>

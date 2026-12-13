@@ -200,24 +200,17 @@ class producto_model extends modeloPrincipal {
             $colorText = "";
             $colorTextBg = "";
 
-            if ($mostrar["stock_actual"] <= "0" || $mostrar["stock_actual"] === null) {
-
-                $mostrar["stock_actual"] = 0;
+            if ($mostrar["stock_actual"] > "0" && $mostrar["stock_actual"] < "30") {
 
                 $colorText = "text-danger";
                 $colorTextBg = "text-bg-danger";
 
-            }else if ($mostrar["stock_actual"] > "0" && $mostrar["stock_actual"] < "10") {
-
-                $colorText = "text-danger";
-                $colorTextBg = "text-bg-danger";
-
-            }else if ($mostrar["stock_actual"] > "9" && $mostrar["stock_actual"] < "19") {
+            }else if ($mostrar["stock_actual"] > "31" && $mostrar["stock_actual"] < "59") {
 
                 $colorText = "text-warning";
                 $colorTextBg = "text-bg-warning";
 
-            }else if ($mostrar["stock_actual"] > "18") {
+            }else if ($mostrar["stock_actual"] > "59") {
 
                 $colorText = "text-primary";
                 $colorTextBg = "text-bg-primary";
@@ -258,10 +251,24 @@ class producto_model extends modeloPrincipal {
                     </small>
                 </td>
                 <td class="col text-center">
-                    <button 
-                        <?= $mostrar["stock_actual"] == "0" || $mostrar["stock_actual"] === null ? "disabled" : 'value="'.$idSecure.'" modal="productoModificar" data-bs-toggle="modal" data-bs-target="#modal"' ?>
-                        class="btn_modal btn btn-<?= $mostrar["stock_actual"] == "0" || $mostrar["stock_actual"] === null ? "secondary" : 'warning' ?>">
+                    <button em_url="../api/products/edit_product.php?UID=<?= $idSecure ?>" 
+                        em_title="Modificar producto"
+                        em_icon="bi-pencil-square"
+                        data-bs-toggle="modal"
+                        data-bs-target="#em_lists"
+                        <?= $mostrar["stock_actual"] == "0" || $mostrar["stock_actual"] === null ? "disabled" : '' ?>
+                        class="em_trigger btn btn-warning">
                             <i class="<?= ICONO_MODIFICAR ?>"></i>
+                    </button>
+                </td>
+                <td class="col text-center">
+                    <button em_url="../api/products/upload_stock.php?UID=<?= $idSecure ?>" 
+                        em_title="Cargar stock" em_size="modal-xl"
+                        em_icon="bi-upload"
+                        data-bs-toggle="modal"
+                        data-bs-target="#em_lists"
+                        class="btn btn-info em_trigger">
+                            <i class="bi bi-upload"></i>
                     </button>
                 </td>
             </tr>
@@ -564,25 +571,29 @@ class producto_model extends modeloPrincipal {
                     <button type="button" id="startButton" class="bi-qr-code-scan input-group-text"></button>
                     <input type="text" minlength="2" maxlength="13" class="form-control form-control-sm" name="code[]" id="code<?= $rand ?>" placeholder="Escribe el código del producto" autocomplete="off">
                 </div>
+                                        
+            </td>
+            <td class="col text-center">
+
                 <div class="col-12 mb-3">
                     <input type="text" class="form-control-sm form-control mb-3" list="Nombre_dataList_<?= $rand ?>" name="nombre_producto[]" id="input_nombre_producto2" placeholder="Escribe el nombre" autocomplete="off">
-    
-                    <datalist id="Nombre_dataList_<?= $rand ?>">
-                        <?php self::options_nombres_productos(); ?> 
-                    </datalist>
                 </div>
             </td>
             <td class="text-center">
                 <div class="col-12 mb-3">
                     <select class="form-select form-select-sm mb-3" name="marcas[]" id="marca_<?= $rand ?>">
                         <option selected disabled>Selecciona una marca</option>
-                        <?php marca_model::optionsId(); ?> 
+                        <?php marca_model::optionsValueId(); ?> 
                     </select>
                 </div>
+                                        
+            </td>
+            <td class="col text-center">
+
                 <div class="col-12 mb-3">
                     <select class="form-select form-select-sm mb-3" name="presentacion[]" id="presentacion<?= $rand ?>">
                         <option selected disabled>Selecciona una presentación</option>
-                        <?php presentacion_model::optionsId(); ?>
+                        <?php presentacion_model::optionsValueId(); ?>
                     </select>
                 </div>
             </td>
@@ -590,26 +601,10 @@ class producto_model extends modeloPrincipal {
                 <div class="col-12 mb-3">
                     <select class="form-select form-select-sm mb-3" name="categoria[]" id="categoria<?= $rand ?>">
                         <option selected disabled>Selecciona una categoría</option>
-                        <?php category_model::optionsId(); ?>
+                        <?php category_model::optionsValueId(); ?>
                     </select>
                 </div>
-                <div class="col-12 mb-3">
-                    <input type="number" min="1" max="100000" class="form-control-sm form-control" name="cantidad[]" id="cantidad<?= $rand ?>" placeholder="Escribe la cantidad" autocomplete="off">
-    
-                </div>
             </td>
-            <td class="text-center">
-                
-                <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                    
-                    <input type="text" minlength="1" maxlength="100" readonly class="w-75 bg-secondary-subtle form-control form-control-sm precio_unidad_bs text-end" name="precio_unidad_bs[]" placeholder="ingresa el costo unitario (Bs.)" id="precio_unidad_bs_" required>
-                </div>
-                <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                    
-                    <input type="text" minlength="1" maxlength="10" readonly class="w-75 text-end bg-secondary-subtle input form-control form-control-sm" name="precio_venta_dolar[]" placeholder="ingresa el precio de venta ($)" id="precio_venta_dolar_" required>
-                </div>
-            </td>
-
             <td class="text-center">
                 <button type="button" onclick="document.getElementById(`producto_<?= $rand ?>`).remove();" class="btn btn-outline-danger bi bi-trash"></button>
             </td>

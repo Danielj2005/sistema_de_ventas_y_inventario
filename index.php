@@ -1,5 +1,7 @@
 <?php 
 session_start();
+
+require_once "./config/SERVER.php";
 include_once "./modelo/modeloPrincipal.php"; // se incluye el modelo principal
 include_once "./modelo/configuracion_model.php"; // se incluye el modelo de configuracion
 

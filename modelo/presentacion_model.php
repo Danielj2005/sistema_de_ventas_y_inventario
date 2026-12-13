@@ -83,8 +83,8 @@ class presentacion_model extends modeloPrincipal {
         <?php  } 
     }
 
-    public static function optionsId() {
-
+    public static function optionsValueId() {
+        
         $consulta = modeloPrincipal::consultar("SELECT P.id, P.cantidad AS presentacion, R.nombre AS representacion
             FROM presentacion AS P 
             INNER JOIN representacion AS R ON R.id = P.id_representacion
@@ -93,7 +93,28 @@ class presentacion_model extends modeloPrincipal {
 
         // se guardan los datos en un array y se imprime
         while ( $mostrar = mysqli_fetch_array($consulta)) { ?>    
-            <option value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>"><?= $mostrar["presentacion"]; ?> - <?= $mostrar["representacion"]; ?></option>
+            <option 
+                value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
+                    <?= $mostrar["presentacion"]; ?> - <?= $mostrar["representacion"]; ?>
+            </option>
+        <?php  }
+    }
+
+    public static function optionsId($id) {
+
+        $consulta = modeloPrincipal::consultar("SELECT P.id, P.cantidad AS presentacion, 
+            R.nombre AS representacion
+            FROM presentacion AS P 
+            INNER JOIN representacion AS R ON R.id = P.id_representacion
+            WHERE P.estado = 1 ORDER BY representacion
+        ");
+
+        // se guardan los datos en un array y se imprime
+        while ( $mostrar = mysqli_fetch_array($consulta)) { ?>    
+            <option <?= $mostrar["id"] == $id ? 'selected' : '' ?> 
+                value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
+                    <?= $mostrar["presentacion"]; ?> - <?= $mostrar["representacion"]; ?>
+            </option>
         <?php  } 
     }
 

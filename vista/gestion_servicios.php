@@ -60,11 +60,11 @@ if ($permiso_servicios) { ?>
                                         <button em_url="../api/service/addService.php" 
 											em_title="Añadir Servicio" em_size="modal-xl"
 											em_icon="bi-card-list"
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#em_lists"
                                             id="btn_ver_listas_presentacion" 
                                             type="button" 
-                                            class="rounded-2xl shadow-lg shadow-green-500/30 btn btn btn-success em_trigger" 
-                                            data-bs-toggle="modal" 
-                                            data-bs-target="#em_lists">
+                                            class="rounded-2xl shadow-lg shadow-green-500/30 btn btn btn-success em_trigger">
 												<i class="bi bi-plus"></i> Añadir Servicio
                                         </button>
 									</div>

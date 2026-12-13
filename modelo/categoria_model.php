@@ -103,11 +103,26 @@ class category_model extends modeloPrincipal {
         <?php  } 
     }
 
-    public static function optionsId () {
+    
+    public static function optionsValueId() {
+        
+        $consulta = self::consultar_condicional("id_categoria, nombre","estado = 1 ORDER BY nombre");
+        // se guardan los datos en un array y se imprime 
+        while ( $mostrar = mysqli_fetch_array($consulta)) { ?>
+            <option value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
+                <?= $mostrar["nombre"]; ?>
+            </option>
+        <?php }
+    }
+
+    public static function optionsId ($id) {
         $consulta = self::consultar_condicional("id_categoria, nombre","estado = 1 ORDER BY nombre");
         // se guardan los datos en un array y se imprime 
         while ( $mostrar = mysqli_fetch_array($consulta)) { ?>    
-            <option value="<?= modeloPrincipal::encryptionId($mostrar["id_categoria"]) ?>"><?= $mostrar["nombre"]; ?></option>
+            <option <?= $mostrar["id"] == $id ? 'selected' : '' ?> 
+                value="<?= modeloPrincipal::encryptionId($mostrar["id_categoria"]) ?>">
+                    <?= $mostrar["nombre"]; ?>
+            </option>
         <?php }
     }
 

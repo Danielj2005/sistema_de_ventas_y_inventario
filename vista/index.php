@@ -2,7 +2,7 @@
 session_start();
 
 // importacion de la conexion a la base de datos y al modelo principal
-include_once "../include/modelos_include.php"; // se incluyen los modelos necesarios para la vista
+include_once "./inc/modelos_include.php"; // se incluyen los modelos necesarios para la vista
 
 $id_usuario = $_SESSION['id_usuario']; // se obtiene el id del usuario
 

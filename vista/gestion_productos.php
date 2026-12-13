@@ -1,8 +1,19 @@
 <?php 
 session_start();
 
-// importacion de la conexion a la base de datos y al modelo de usuario
-include_once "../include/modelos_include.php"; // se incluyen los modelos necesarios para la vista
+include_once "../config/SERVER.php";
+include_once "../modelo/modeloPrincipal.php";
+
+include_once "../modelo/productos_model.php"; // se incluye el modelo producto
+include_once "../modelo/categoria_model.php"; // se incluye el modelo categoria
+include_once "../modelo/presentacion_model.php"; // se incluye el modelo presentacion
+include_once "../modelo/marca_model.php"; 
+
+include_once "../modelo/bitacora_model.php"; // se incluye el modelo de bitacora
+include_once "../modelo/configuracion_model.php"; 
+
+include_once "../modelo/modelo_usuario.php";  
+
 
 $id_usuario = $_SESSION['id_usuario']; // se obtiene el id del usuario
 // validación para verificar que el usuario inicio sesion de manera correcta
@@ -128,6 +139,7 @@ if ($permiso_productos) {  ?>
                                                         <th class="col text-center" scope="col">Precio de Venta ($)</th>
                                                         <th class="col text-center" scope="col">Última Entrada</th>
                                                         <th class="col text-center" scope="col">Editar</th>
+                                                        <th class="col text-center" scope="col">Cargar Stock</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>

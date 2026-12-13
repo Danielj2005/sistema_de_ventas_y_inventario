@@ -173,7 +173,7 @@ if ($entrada) {   ?>
 											</div>
 
 											<div class="col-12 col-sm-12 col-md-5 mb-2">
-												 <div class="flex flex-col">
+												<div class="flex flex-col">
                                                     <label class="control-label dark:text-slate-300">Fecha de Inicio <span class="text-danger">*</span></label>
                                                     
 													<input class="form-control" onchange="dateValidate()" type="date" id="fecha_inicio" name="fecha_inicio">
@@ -239,7 +239,7 @@ if ($entrada) {   ?>
 														<?php
 															if ($tipoCompra == 1){
 																$consulta = modeloPrincipal::consultar("SELECT U.cedula, U.nombre, U.apellido, 
-																	E.total_dolar, E.total_bs, E.fecha_entrada, E.id_entrada, D.dolar AS tasa
+																	E.total_dolar, E.fecha_entrada, E.id_entrada, D.dolar AS tasa
 																	FROM entrada AS E
 																	INNER JOIN dolar AS D ON D.id_dolar = E.id_dolar 
 																	INNER JOIN usuario AS U ON U.id_usuario = E.id_usuario 
@@ -250,7 +250,7 @@ if ($entrada) {   ?>
 																
 															}else if($tipoCompra == 0){
 																$consulta = modeloPrincipal::consultar("SELECT PROV.nombre, PROV.cedula_rif,
-																	E.total_dolar, E.total_bs,
+																	E.total_dolar,
 																	E.fecha_entrada, E.id_entrada, D.dolar AS tasa
 																	FROM entrada AS E
 																	INNER JOIN dolar AS D ON D.id_dolar = E.id_dolar 
@@ -261,7 +261,7 @@ if ($entrada) {   ?>
 																");
 
 															}else if($fecha1 !== "" && $fecha2 !== ""){
-																$consulta = modeloPrincipal::consultar("SELECT PROV.nombre, E.total_dolar, E.total_bs,
+																$consulta = modeloPrincipal::consultar("SELECT PROV.nombre, E.total_dolar,
 																	E.fecha_entrada, E.id_entrada, D.dolar AS tasa
 																	FROM entrada AS E 
 																	INNER JOIN proveedor AS PROV ON PROV.id_proveedor = E.id_proveedor 
@@ -538,11 +538,8 @@ if ($entrada) {   ?>
 		<script src="./js/convertir_dolar_bs.js"></script>
 		<?php 
 			include_once "./modal/plantillaModalCustom.php";
-			
-			// se incluye el footer / pie de pagina a la vista
-			include_once "../include/footer.php";
 			// se incluyen los script de javascript a la vista 
-			include_once "../include/scripts_include.php";
+			include_once "./inc/scripts_include.php"; 
 
 			model_user::validar_sesion_activa($id_usuario);
 			config_model::verificar_actualizacion_configuracion();

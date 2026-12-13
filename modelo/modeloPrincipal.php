@@ -1,97 +1,6 @@
 <?php
 error_reporting(E_PARSE);
-date_default_timezone_set('America/Caracas');
 
-// Definimos contantes podemos utilizar define("NOMBRE", "valor");
-// tambien podemos utilizar const NOMBRE="valor";
-
-const SERVER = "localhost"; // Servidor de mysql
-const USER = "root";  // Nombre de usuario de mysql
-const PASSWORD = ""; // Contraseña de myqsl
-const DB = "ventoi"; // Nombre de la base de datos
-const SECRET_KEY = 'SPLCH2024';
-const ICONO_MODIFICAR = "bi bi-pencil-square";
-
-/* const PERMISOS_MODULOS = [
-    'Inventario' => [
-        'productos' => ['r_equipo', 'm_equipo', 'l_equipo'],
-        'r_proveedores
-        m_proveedores
-l_proveedores
-h_proveedores
-Historial de Compras al Proveedor
-Proveedores
-
-
-r_categoria
-Registrar Nueva Categoría
-Inventario
-
-
-m_categoria
-Modificar Categoría Existente
-Inventario
-
-
-l_categoria
-Listar Categorías
-
-
-r_presentacion
-Registrar Nueva Presentación
-Inventario
-
-
-m_presentacion
-Modificar Presentación Existente
-Inventario
-
-
-l_presentacion
-Listar Presentaciones
-Inventario
-
-
-r_marca
-Registrar Nueva Marca
-Inventario
-
-
-m_marca
-Modificar Marca Existente
-Inventario
-
-
-l_marca
-Listar Marcas
-Inventario
-
-
-r_productos
-Registrar Nuevo Producto
-Inventario
-
-l_productos
-Listar Productos
-Inventario
-
-r_entrada
-Registrar Entrada (Compra) de Inventario
-Inventario
-
-l_entrada'
-    ],
-    
-    'Usuarios' => [
-        'Usuarios' => ['r_usuario', 'm_usuario', 'l_usuario'],
-        'Roles' => ['r_rol', 'm_rol', 'l_rol']
-    ],
-    'Configuración' => [
-        'Ajustes' => ['m_cant_pregunta_seguridad', 'm_tiempo_sesion', 'm_cant_caracteres', 'm_cant_simbolos', 'm_cant_num', 'intentos_inicio_sesion'],
-        'Bitácora' => ['v_bitacora']
-    ]
-];
-*/
 const NOMBRES_LEGIBLES = [
     'r_marca' => 'Registrar Nueva Marca',
     'm_marca' => 'Modificar Marca Existente',
@@ -114,31 +23,10 @@ const NOMBRES_LEGIBLES = [
 
 class modeloPrincipal {
 
-    public static function getAccess (){
-        
-        $NOMBRES_LEGIBLES = [
-            'r_marca' => 'Registrar Nueva Marca',
-            'm_marca' => 'Modificar Marca Existente',
-            'l_marca' => 'Listar Marcas',
-            'r_usuario' => 'Registrar Nuevo Usuario',
-            'm_usuario' => 'Modificar Usuario Existente',
-            'l_usuario' => 'Listar Usuario',
-            'r_rol' => 'Registrar Nuevo Rol',
-            'm_rol' => 'Modificar Rol Existente',
-            'l_rol' => 'Listar Roles',
-            'm_cant_pregunta_seguridad' => 'Modificar Cantidad de Preguntas de Seguridad',
-            'm_tiempo_sesion' => 'Modificar Tiempo Máximo de Sesión',
-            'm_cant_caracteres' => 'Modificar Cantidad Mínima de Caracteres de Contraseña',
-            'm_cant_simbolos' => 'Modificar Cantidad Mínima de Símbolos en Contraseña',
-            'm_cant_num' => 'Modificar Cantidad Mínima de Números en Contraseña',
-            'intentos_inicio_sesion' => 'Modificar Intentos de Inicio de Sesión Fallidos',
-            'v_bitacora' => 'Ver Bitácora (Registro de Actividad)'
-        ];
-        
-    }
+
     /*----------- Funcion para conectar con la base de datos -----------*/
     public static function Conexion(){
-        if(!$con = mysqli_connect(SERVER, USER, PASSWORD)){
+        if(!$con = mysqli_connect(SERVER, USER, PASS)){
             die("Los datos de conexión con la base de datos ingresados son incorrectos, por favor verifique");
         }
         if (!mysqli_select_db($con, DB)) {
@@ -371,6 +259,11 @@ class modeloPrincipal {
         return $datos;
     }
 
+
+    // funcion para darle formato utf8 a los string
+    public static function convert_to_utf8 (string $string) {
+        return mb_convert_encoding(ucwords(strtolower($string)), 'UTF-8', 'ISO-8859-1');
+    }
 
     /*---- funcion para convertir caracteres con acentos o caracteres especiales en mayúsculas  ----*/
     public static function convertir_mayusculas($variable){
