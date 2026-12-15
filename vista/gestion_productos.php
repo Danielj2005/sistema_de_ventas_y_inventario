@@ -12,6 +12,9 @@ require_once __DIR__ ."/../modelo/presentacion_model.php";
 require_once __DIR__ ."/../modelo/marca_model.php";
 
 
+// Obtener el user agent del cliente
+$userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
 // validación para verificar que el usuario inicio sesion de manera correcta
 model_user::verificar_intento_de_acceso_al_sistema();
 
@@ -120,25 +123,13 @@ if ($permiso_productos) {  ?>
                                             <span class=" dark:border-red-500 dark:bg-[#0000] dark:border  text-[0.9rem] px-3 rounded-2xl fw-bold bg-red-500  dark:text-red-500 text-[#fff]">Baja cantidad de stock (20 o menos)</span>
                                         </small>
                                     </div>
-
-                                        <div id="tableListProducts" class=" dark:text-slate-300 table-responsive">
-                                            <table class="dark:bg-[#fff] table-hover  border-1 pb-3 border-b-slate-400 border-t-slate-400 border-l-slate-400 border-r-slate-400  rounded-2xl table  mb-3 table-responsive" id="example">
-                                                <thead>                                                    
-                                                    <tr>
-                                                        <th class="col text-center" scope="col">N.º</th>
-                                                        <th class="col text-center" scope="col">Producto</th>
-                                                        <th class="col text-center" scope="col">Stock</th>
-                                                        <th class="col text-center" scope="col">Precio de Venta ($)</th>
-                                                        <th class="col text-center" scope="col">Última Entrada</th>
-                                                        <th class="col text-center" scope="col">Editar</th>
-                                                        <th class="col text-center" scope="col">Cargar Stock</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <?php producto_model::lista(); ?>  
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                    
+                                    <?php 
+                                    if (!preg_match('/iPhone|Android/i', $userAgent)) {
+                                        require_once "./inc/products/list_desktop.php";
+                                    }else { 
+                                        require_once "./inc/products/list_mobile.php";
+                                    } ?>
                                 </div>
                             </div>
                         </div>
