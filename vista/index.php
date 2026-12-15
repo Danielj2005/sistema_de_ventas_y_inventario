@@ -1,15 +1,16 @@
 <?php 
 session_start();
 
-// importacion de la conexion a la base de datos y al modelo principal
-include_once "./inc/modelos_include.php"; // se incluyen los modelos necesarios para la vista
-
-$id_usuario = $_SESSION['id_usuario']; // se obtiene el id del usuario
+// se incluyen los modelos necesarios para la vista
+require_once __DIR__ ."/../modelo/modeloPrincipal.php";
+require_once __DIR__ ."/../modelo/modelo_usuario.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/configuracion_model.php";
+require_once __DIR__ ."/../modelo/venta_model.php";
 
 // validación para verificar que el usuario inicio sesion de manera correcta
 model_user::verificar_intento_de_acceso_al_sistema();
-
-include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen los modelos necesarios para la vista
+model_user::verificar_primer_inicio();
 
 ?>
 
@@ -29,7 +30,7 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
   <body class="dark:bg-gray-900 bg-gray-400/20 ">
     <?php   
       include_once "../include/header.php"; 
-      include_once "../include/sliderbar.php";
+      include_once "./inc/sliderbar.php";
 
       $total_ventas_del_dia = venta_model::totales_ventas_del_dia();
 
@@ -38,7 +39,7 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
     ?>
     <main id="main" class="p-4 sm:p-6 lg:p-8 mt-16 transition-all duration-300">
       <div class="mb-6">
-        <h1 class="mb-2 text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de Control </h1>
+        <h1 class="mb-2 text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de Control <?= $_SESSION['dataUsuario']['id_rol']  ?></h1>
         <span class="text-sm font-bold rounded-2xl text-white py-2 px-3 bg-emerald-600 dark:text-slate-400 mt-1">Resumen de la actividad y ventas del día.</span>
       </div> 
 
@@ -113,7 +114,7 @@ include_once "../include/verificacion_primer_inicio_usuario.php"; // se incluyen
       include_once "./modal/plantillaModalCustom.php";
       include_once "./inc/scripts_include.php";
       
-      model_user::validar_sesion_activa($id_usuario);
+      model_user::validar_sesion_activa();
       
       config_model::verificar_actualizacion_configuracion(); 
     ?>

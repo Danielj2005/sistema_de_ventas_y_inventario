@@ -1,6 +1,11 @@
 <?php
 error_reporting(E_PARSE);
 
+$SERVER = __DIR__ ."/../config/SERVER.php";
+
+include_once $SERVER;
+
+
 const NOMBRES_LEGIBLES = [
     'r_marca' => 'Registrar Nueva Marca',
     'm_marca' => 'Modificar Marca Existente',
@@ -394,18 +399,22 @@ class modeloPrincipal {
 
 
 
-    public static function verificar_permisos_requeridos ($permisos_requeridos) { 
-        
-        if (!isset($_SESSION['permisosRol']) || !is_array($_SESSION['permisosRol'])) {
-            return false;
-        }
-        // Iterar sobre los permisos requeridos
-        foreach ($permisos_requeridos as $permiso) {
-            // Si encuentra CUALQUIERA de los permisos en la sesión, activa la bandera y sale del bucle
-            if (array_key_exists($permiso, $_SESSION['permisosRol'])) {
+    public static function verificar_permisos_requeridos ($modulo) { 
+        $idRol = $_SESSION['dataUsuario']['id_rol'];
+
+        try {
+            $consul = self::consultar("SELECT f.id FROM funciones_rol as fr
+                INNER join funcion as f on f.id = fr.id_funcion 
+                WHERE f.codigo = '$modulo' and fr.id_rol = $idRol");
+                
+            if (mysqli_num_rows($consul) > 0) {
                 return true;
             }
+        } catch (\Throwable $th) {
+            alert_model::alerta_simple("¡Error!", "No tienes permisos para acceder a este módulo.", "error");
+            exit();
         }
+
         return false;
     }
 

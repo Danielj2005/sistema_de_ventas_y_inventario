@@ -1,8 +1,11 @@
 <?php 
 session_start();
 
-include_once "../include/modelos_include.php"; 
 // se incluyen los modelos necesarios para la vista
+require_once __DIR__ ."/../modelo/modeloPrincipal.php";
+require_once __DIR__ ."/../modelo/modelo_usuario.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/alert_model.php";
 
 $configuracion = mysqli_fetch_array(modeloPrincipal::consultar("SELECT intentos_inicio_sesion FROM configuracion"));
 $intentos_inicio_sesion = intval($configuracion['intentos_inicio_sesion']);
@@ -138,27 +141,6 @@ $_SESSION['dataUsuario'] = [
     "id_usuario" => $datos_usuario["id_usuario"],
     "id_rol" => $datos_usuario["id_rol"],
     "nombreRolUsuario" => $datos_usuario["rol_usuario"]
-];
-
-// asignacion de roles a variables de session
-$_SESSION['permisosRol'] = rol_model::obtenerPermisosRol(); // variable con todos los permisos del usuario a los modulos
-
-$_SESSION['permisosRequeridos'] = [
-    "proveedor" => ['r_proveedores', 'm_proveedores', 'l_proveedores', 'h_proveedores'],
-    "producto" => [
-        "categoria" => ["r_categoria", "l_categoria","m_categoria"],
-        "presentacion" => ["r_presentacion", "m_presentacion", "l_presentacion"],
-        "marca" => ["r_marca", "m_marca", "l_marca"],
-        "entrada" => ["r_entrada", "l_entrada"],
-        "productos" => ['r_categoria','m_categoria','l_categoria','r_presentacion','m_presentacion','l_presentacion','r_marca','m_marca','l_marca','r_productos','l_productos','r_entrada','l_entrada'],
-    ],
-    "servicio" => ['r_servicio', 'm_servicio', 'l_servicio'],
-    "venta" => ['g_venta', 'd_venta', 'f_venta', 'l_venta', 'est_venta'],
-    "cliente" => ['r_cliente', 'm_cliente', 'l_cliente', 'h_cliente', 'f_cliente'],
-    "usuario" => ['r_empleado', 'm_empleado', 'l_empleado'],
-    "rol" => ['r_rol', 'm_rol', 'l_rol'],
-    "ajustes" => ['m_cant_pregunta_seguridad', 'm_tiempo_sesion', 'm_cant_caracteres', 'm_cant_simbolos', 'm_cant_num', 'intentos_inicio_sesion'],
-    "bitacora" => ['v_bitacora', 'm_bitacora'],
 ];
 
 $fecha_ultima_sesion = date('Y-m-d H:i:s');

@@ -248,7 +248,9 @@ class model_user extends modeloPrincipal {
         }
     }
 
-    public static function validar_sesion_activa($id_usuario){
+    public static function validar_sesion_activa(){
+        $id_usuario = $_SESSION['id_usuario']; // se obtiene el id del usuario
+
         $sesion_activa = Self::obtener_info_personal_usuario("sesion_activa",$id_usuario);
 
         if($sesion_activa == '0'){
@@ -288,25 +290,13 @@ class model_user extends modeloPrincipal {
     }
 
     public static function verificar_primer_inicio(){
-        $id_usuario = $_SESSION['id_usuario'];
-
-        $cedula = $_SESSION['dataUsuario']['dni'];
-        $cedula = trim($cedula);
-        $cedula = str_ireplace("V", "", $cedula);
-        $cedula = str_ireplace("E", "", $cedula);
-        $cedula = str_ireplace("-", "", $cedula);
-        $cedula = stripslashes($cedula);
-        $cedula = trim($cedula);
-        $cedula = modeloPrincipal::encryption($cedula);
-
-        $respuestas = mysqli_fetch_array(modeloPrincipal::consultar("SELECT respuesta FROM preguntas_secretas WHERE id_usuario = '$id_usuario'"));
         
-        foreach ($respuestas as $key){
-            if ($key == $cedula) {
-                return true;
-            }
+        if( $_SESSION['dataUsuario']["primer_inicio"] == '1'){
+            echo "<script type='text/javascript'>
+                    window.location.href='./mi_perfil.php';
+                </script>";
+            exit();
         }
-        return false;
     }
 
     public static function validar_preguntas_de_seguridad($preguntas,$respuestas) {

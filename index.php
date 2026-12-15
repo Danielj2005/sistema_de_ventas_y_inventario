@@ -1,9 +1,8 @@
 <?php 
 session_start();
 
-require_once "./config/SERVER.php";
-include_once "./modelo/modeloPrincipal.php"; // se incluye el modelo principal
-include_once "./modelo/configuracion_model.php"; // se incluye el modelo de configuracion
+require_once __DIR__ ."/modelo/modeloPrincipal.php"; // se incluye el modelo principal
+require_once __DIR__ ."/modelo/configuracion_model.php"; // se incluye el modelo de configuracion
 
 $_SESSION["intentos_sesion"] = 1;
 

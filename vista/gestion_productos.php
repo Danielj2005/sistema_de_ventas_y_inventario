@@ -1,34 +1,26 @@
 <?php 
 session_start();
 
-include_once "../config/SERVER.php";
-include_once "../modelo/modeloPrincipal.php";
-
-include_once "../modelo/productos_model.php"; // se incluye el modelo producto
-include_once "../modelo/categoria_model.php"; // se incluye el modelo categoria
-include_once "../modelo/presentacion_model.php"; // se incluye el modelo presentacion
-include_once "../modelo/marca_model.php"; 
-
-include_once "../modelo/bitacora_model.php"; // se incluye el modelo de bitacora
-include_once "../modelo/configuracion_model.php"; 
-
-include_once "../modelo/modelo_usuario.php";  
+// se incluyen los modelos necesarios para la vista
+require_once __DIR__ ."/../modelo/modeloPrincipal.php";
+require_once __DIR__ ."/../modelo/modelo_usuario.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/configuracion_model.php";
+require_once __DIR__ ."/../modelo/productos_model.php";
+require_once __DIR__ ."/../modelo/categoria_model.php";
+require_once __DIR__ ."/../modelo/presentacion_model.php";
+require_once __DIR__ ."/../modelo/marca_model.php";
 
 
-$id_usuario = $_SESSION['id_usuario']; // se obtiene el id del usuario
 // validación para verificar que el usuario inicio sesion de manera correcta
 model_user::verificar_intento_de_acceso_al_sistema();
 
-$primer_inicio = $_SESSION['primer_inicio'];
+// validación para verificar que el usuario inicio sesion de manera correcta
+model_user::verificar_intento_de_acceso_al_sistema();
+model_user::verificar_primer_inicio();
 
-if($primer_inicio == '1' || $_SESSION['dataUsuario']["primer_inicio"] == '1'){
-    echo "<script type='text/javascript'>
-            window.location.href='./mi_perfil.php';
-        </script>";
-    exit();
-}
+$permiso_productos = modeloPrincipal::verificar_permisos_requeridos("g_producto");
 
-$permiso_productos = modeloPrincipal::verificar_permisos_requeridos($_SESSION['permisosRequeridos']['producto']['productos']);
 
 // se evalua que este rol tenga el acceso a esta vista
 if ($permiso_productos) {  ?>
@@ -50,7 +42,7 @@ if ($permiso_productos) {  ?>
                 // se incluye el header / encabezado a la vista
                 include_once "../include/header.php";
                 // se incluye el menu lateral a la vista 
-                include_once "../include/sliderbar.php";
+                include_once "./inc/sliderbar.php";
             ?>
             <main id="main" class="main">
                 <div class="pagetitle">
@@ -183,7 +175,7 @@ if ($permiso_productos) {  ?>
                 include_once "./inc/scripts_include.php"; 
                 include_once "./inc/products/add_product.php"; 
             
-                model_user::validar_sesion_activa($id_usuario);
+                model_user::validar_sesion_activa();
         
                 config_model::verificar_actualizacion_configuracion(); 
             ?>

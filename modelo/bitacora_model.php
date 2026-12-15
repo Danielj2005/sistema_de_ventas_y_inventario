@@ -33,7 +33,7 @@ class bitacora extends model_user {
     // funcion para registrar Intento de acceso no autorizado a la pantalla especificada en la bitácora
     public static function intento_de_acceso_a_vista_sin_permisos($pantalla) {
         // Registra en la bitácora el intento de acceso no autorizado
-        Self::bitacora("Intento de acceso no autorizado a la pantalla $pantalla.", '<p class="h5 mb-3 text-center text-warning-emphasis alert alert-warning"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;Se ha registrado un intento de acceso incorrecto a la pantalla '.$pantalla.' por parte de un usuario sin los permisos necesarios. Por motivos de seguridad, el usuario fue redirigido a la pantalla de inicio.</p> ');
+        Self::bitacora("Intento de acceso no autorizado a la pantalla $pantalla.", "Se ha registrado un intento de acceso al modulo $pantalla de un usuario sin los permisos necesarios. Por motivos de seguridad, el usuario fue redirigido a la pantalla de inicio.");
         header('Location: ./');
     }
     

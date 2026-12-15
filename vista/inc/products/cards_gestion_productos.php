@@ -40,7 +40,7 @@ $cards = [
                     <i class="bi bi-list-task"></i> Lista
                 </button>
             </div>
-        </div>   
+        </div> 
     </div> 
 
 <?php endforeach;
