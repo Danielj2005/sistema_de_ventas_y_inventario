@@ -38,7 +38,7 @@ try {
             
             ?>
 
-            <form  id="em_form"  action="../controlador/producto/_controlador.php" method="post" class="SendFormAjax" data-type-form="update">   
+            <form  id="em_form"  action="../controlador/producto_controlador.php" method="post" class="SendFormAjax" data-type-form="update">   
                 <div class="row m-0 p-0">
 
                     <input type="hidden" name="modulo" value="Modificar">

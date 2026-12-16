@@ -1,7 +1,11 @@
 <?php 
 session_start();
-
-require_once "../include/modelos_include.php"; // se incluyen los modelos necesarios para la vista
+// se incluyen los modelos necesarios para la vista
+require_once __DIR__ ."/../modelo/modeloPrincipal.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/alert_model.php";
+require_once __DIR__ ."/../modelo/configuracion_model.php";
 
 $priceUpdate = str_replace(",", ".", $_POST['priceDolar']); // Reemplazar coma por punto
 $priceUpdate = floatval($priceUpdate);
@@ -73,17 +77,7 @@ try {
         "fecha" => config_model::obtener_comparacion([$fechaOriginal, $fechaOriginal], [$fechaActual, $fechaActual]),
     ];
 
-    bitacora::bitacora("Actualización Exitosa de la Tasa del Dolar.",
-        '<p class="mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;El usuario actualizó la Tasa del Dolar de Manera '.$manera.'</p> 
-                <h4 class="text-center card-title"><b> Información de la Tasa de cotización </b></h4>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Tasa de cotización</p>
-                    '.$cambios['tasa'].'
-                </div>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Fecha y Hora</p>
-                    '.$cambios['fecha'].'
-                </div>');
+    bitacora::bitacora("Actualización Exitosa de la Tasa del Dolar.",'El usuario actualizó la Tasa del Dolar de Manera '.$manera.'. Tasa de cotización: '.$cambios['tasa'].' Fecha y Hora: '.$cambios['fecha'].'');
 
     alert_model::alerta_condicional("¡Actualización de la Tasa Exitosa!","La Tasa se Actualizó y se Registró Exitosamente","success");
     exit();

@@ -56,7 +56,7 @@ if ($permiso_productos) {  ?>
                     <h1 class="text-center text-xl my-2 dark:text-slate-500">Gestión de Productos</h1>
                 </div>
                 <section class="section dashboard">
-                    <div class="row m-0"> 
+                    <div class="row"> 
 
                         <?php include_once "./inc/products/cards_gestion_productos.php"; ?>
 
@@ -110,12 +110,9 @@ if ($permiso_productos) {  ?>
                                             </ul>
                                         </div>
                                     </div>
-
-                                    
-
                                     <hr>
                                     
-                                    <div class="my-3 col-12 text-start">
+                                    <div class="border-bottom col-12 dark:border-b-slate-400 my-3 text-start">
                                         <p class="text-secondary fs-6 fw-bold mb-1 card-title dark:border-b-slate-400">Productos de color: </p>
                                         <small class="flex flex-wrap gap-3 justify-center p-3 ">
                                             <span class=" dark:border-blue-500 dark:bg-[#0000] dark:border text-[0.9rem] px-3 rounded-2xl fw-bold bg-blue-600 dark:text-blue-600 text-[#fff]">Gran cantidad de stock (40 o más)</span>
