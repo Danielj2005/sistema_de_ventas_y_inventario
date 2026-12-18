@@ -32,3 +32,5 @@ function dataTable(classTable = "example"){
         } );
     } ).draw();
 }
+
+dataTable();

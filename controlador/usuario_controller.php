@@ -4,9 +4,11 @@ session_start();
 include_once "../include/modelos_include.php"; // se incluyen los modelos necesarios para la vista
 
 // se obtiene la configuracion de la base de datos
-$configuracion = ['caracteres' => config_model::obtener_dato('c_caracteres'),
+$configuracion = [
+    'caracteres' => config_model::obtener_dato('c_caracteres'),
     'simbolos' => config_model::obtener_dato('c_simbolos'),
-    'numeros' => config_model::obtener_dato('c_numeros')];
+    'numeros' => config_model::obtener_dato('c_numeros')
+    ];
 
 
 // modulo a trabajar
@@ -17,7 +19,7 @@ if (!isset($_POST["modulo"])) {
     exit();
 }
 
-$id_usuario = $_SESSION['id_usuario'];
+$id_usuario = $_SESSION['dataUsuario']['id_usuario'];
 
 // modulo para Guardar un registro de un usuario
 
@@ -167,13 +169,6 @@ if($modulo === "modificar_info_personal_usuario"){
         exit();
     }
 
-    $cedula_user = $_SESSION['dataUsuario']['dni'];
-    $nombre_user = $_SESSION['dataUsuario']['nombre'];
-    $apellido_user = $_SESSION['dataUsuario']['apellido'];
-    $correo_user = $_SESSION['dataUsuario']['correo'];
-    $telefono_user = $_SESSION['dataUsuario']['telefono'];
-    $direccion_user = $_SESSION['dataUsuario']['direccion'];
-
     // Se actualizara la información personal del usuario
     try {
         $actualizar = modeloPrincipal::UpdateSQL("usuario","cedula = '$cedula', nombre = '$nombre', apellido = '$apellido', correo = '$correo', telefono = '$telefono', direccion = '$direccion'", "id_usuario = $id_usuario");
@@ -189,48 +184,16 @@ if($modulo === "modificar_info_personal_usuario"){
             alert_model::alerta_simple("Ha ocurrido un error!", "ocurrio un error al actualizar la información personal del usuario.", "error");
             exit();
         }
-
         $cambios = [
-            "dni" => config_model::obtener_comparacion([$cedula_user, $cedula_user], [ $cedula, $cedula]),
-
-            "nombre" => config_model::obtener_comparacion([$nombre_user, $nombre_user], [ $nombre, $nombre]),
-
-            "apellido" => config_model::obtener_comparacion([$apellido_user, $apellido_user], [ $apellido, $apellido]),
-
-            "correo" => config_model::obtener_comparacion([$correo_user, $correo_user], [ $correo, $correo]),
-
-            "telefono" => config_model::obtener_comparacion([$telefono_user, $telefono_user], [ $telefono, $telefono]),
-
-            "direccion" => config_model::obtener_comparacion([$direccion_user, $direccion_user], [ $direccion, $direccion])
+            'dni' => $cedula,
+            'nombre' => $nombre,
+            'apellido' => $apellido,
+            'correo' => $correo,
+            'telefono' => $telefono,
+            'direccion' => $direccion
         ];
 
-        $bitacora_modificacion_info_usuario = bitacora::bitacora("Modificación exitosa del perfil de usuario",
-        '<p class="mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;El usuario actualizó la configuración del sistema.</p> 
-                <h4 class="text-center card-title"><b> Información del usuario </b></h4>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Cédula</p>
-                    '.$cambios['dni'].'
-                </div>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Nombre</p>
-                    '.$cambios['nombre'].'
-                </div>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Apellido</p>
-                    '.$cambios['apellido'].'
-                </div>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Correo</p>
-                    '.$cambios['correo'].'
-                </div>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Dirección</p>
-                    '.$cambios['telefono'].'
-                </div>
-                <div class="d-flex justify-content-between border-bottom">
-                    <p> Teléfono</p>
-                    '.$cambios['direccion'].'
-                </div>');
+        $bitacora_modificacion_info_usuario = bitacora::bitacora("Modificación exitosa del perfil de usuario","El usuario actualizó la configuración del sistema.\n\n Información del usuario\n\nCédula: ".$cambios['dni']."\n Nombre: ".$cambios['nombre']."\n Apellido: ".$cambios['apellido']."\n Correo: ".$cambios['correo']."\n Dirección: ".$cambios['direccion']."\n Teléfono: ".$cambios['telefono']."\n");
 
         if (!$bitacora_modificacion_info_usuario) {
             alert_model::alerta_simple("Ha ocurrido un error!", "ocurrio un error al guardar la modificación en bitácora.", "error");
@@ -348,7 +311,7 @@ if($modulo === "modificar_contraseña_usuario"){
 
 if ($modulo === "modificar_preguntas_seguridad") {
 
-    $id_usuario = $_SESSION['id_usuario']; // ID del usuario actual
+    $id_usuario = $_SESSION['dataUsuario']['id_usuario']; // ID del usuario actual
     $id_usuario = modeloprincipal::limpiar_cadena($id_usuario); // Limpiar el ID del usuario
 
     // Obtener la cantidad de preguntas configuradas en el sistema

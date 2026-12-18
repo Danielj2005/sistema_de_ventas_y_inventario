@@ -53,7 +53,7 @@ if ($permiso_productos) {  ?>
                         <i class="bi bi-chevron-left"></i> 
                         <span>Volver al Panel Principal</span>
                     </a>
-                    <h1 class="text-center text-xl my-2 dark:text-slate-500">Gestión de Productos</h1>
+                    <h1 class="text-center text-xl my-2 dark:text-slate-200 bi-box-seam gap-3 flex items-center justify-center">Gestión de Productos</h1>
                 </div>
                 <section class="section dashboard">
                     <div class="row"> 
@@ -67,7 +67,7 @@ if ($permiso_productos) {  ?>
                                 <div class="card-body row p-3">
 									<div class="flex flex-wrap items-center w-100 p-2 text-center gap-3">
                                         <button type="button" 
-                                            class="rounded-2xl shadow-lg shadow-green-500/30 btn btn btn-success"
+                                            class="rounded-2xl btn btn btn-success"
                                             data-bs-toggle="modal" 
                                             data-bs-target="#addProduct">
                                                 <i class="bi bi-plus"></i> Registrar Productos 
@@ -157,14 +157,29 @@ if ($permiso_productos) {  ?>
             <script type="text/javascript" src="./js/products/add_to_list.js"></script>
 
             <?php 
-                include_once "./modal/plantillaModalCustom.php"; 
+                require_once "./modal/plantillaModalCustom.php"; 
+                
+                // componentes para la gestion de productos
+                require_once "./inc/products/add_product.php";
+                require_once "./inc/products/category/add_category.php"; 
+                require_once "./inc/products/brand/add_brand.php"; 
+                require_once "./inc/products/presentation/add_presentation.php"; 
+
+                // componentes para mobile / escritorio
+                if (!preg_match('/iPhone|Android/i', $userAgent)) {
+                    require_once "./inc/products/category/list_desktop.php"; 
+                    require_once "./inc/products/presentation/list_presentation.php";
+                    require_once "./inc/products/brand/list_desktop.php";
+                }else { 
+                    require_once "./inc/products/brand/list_mobile.php"; 
+                    require_once "./inc/products/category/list_mobile.php"; 
+                    require_once "./inc/products/presentation/list_presentation_mobile.php";
+                } 
                 
                 // se incluyen los script de javascript a la vista 
-                include_once "./inc/scripts_include.php"; 
-                include_once "./inc/products/add_product.php"; 
-            
+                require_once "./inc/scripts_include.php";
+
                 model_user::validar_sesion_activa();
-        
                 config_model::verificar_actualizacion_configuracion(); 
             ?>
         </body>

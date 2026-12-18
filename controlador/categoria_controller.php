@@ -1,7 +1,11 @@
 <?php 
 session_start();
-// Establecer encabezados CORS para permitir solicitudes desde cualquier origen
-include_once "../include/modelos_include.php"; // se incluyen los modelos necesarios para la vista
+
+// se incluyen los modelos necesarios para la vista
+require_once __DIR__ ."/../modelo/modeloPrincipal.php";
+require_once __DIR__ ."/../modelo/categoria_model.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/alert_model.php";
 
 // modulo a trabajar
 
@@ -14,7 +18,6 @@ if (!isset($_POST["modulo"])) {
 }
 
 if($modulo === "Guardar"){
-    modeloprincipal::limpiar_cadena("r_categoria");
 
     /* 
         Se recibe el nombre del categoría.
@@ -22,7 +25,7 @@ if($modulo === "Guardar"){
         se convierte a minúsculas con la función strtolower().
         luego se pone la primera letra de cada palabra en mayúscula con la función ucwords().
     */
-    $nombre = modeloPrincipal::primeraLetraMayus(modeloPrincipal::limpiar_cadena($_POST['nombre_categoria']));
+    $nombre = modeloPrincipal::primeraLetraMayus(modeloPrincipal::limpiar_cadena($_POST['nombre']));
     $descripcion = modeloPrincipal::limpiar_cadena($_POST['descripcion']);
     
     modeloPrincipal::validar_campos_vacios([$nombre, $descripcion]); // Se verifica que no se hayan recibido campos vacíos.
@@ -30,7 +33,7 @@ if($modulo === "Guardar"){
     // se comprueba que no exista un registro con los mismos datos
     if(mysqli_num_rows(modeloPrincipal::consultar("SELECT nombre, descripcion FROM categoria WHERE nombre = '$nombre' OR descripcion = '$descripcion'")) > 0){
         /********** No se puede registrar un usuario si ya existe **********/
-        alert_model::alerta_simple("¡Ocurrio un error!","El nombre que ingresaste ya se encuentra en uso.","error");
+        alert_model::alerta_simple("¡Ocurrio un error!","Esta Categoría ya existe.","");
         exit(); 
     }
 
@@ -50,7 +53,7 @@ if($modulo === "Guardar"){
         $registrar = category_model::registrar($nombre, $descripcion);
         
         if (!$registrar) {
-            alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al registrar una categoría.","error");
+            alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al registrar una categoría.","");
         }
 
     } catch (Exception $e) {
@@ -62,18 +65,11 @@ if($modulo === "Guardar"){
     try {
         $id_categoria = category_model::obtener_id_categoria_recien_registrada();
 
-        $datos_originales = category_model::consultar_categoria_por_id("*", $id_categoria);
-        $datos_originales = mysqli_fetch_array($datos_originales);
+        $datos_originales = mysqli_fetch_array(category_model::consultar_categoria_por_id("*", $id_categoria));
+        
         $datos_originales['estado'] = $datos_originales['estado'] == 1 ? 'Activo' : 'Inactivo';
 
-        bitacora::bitacora("Registro exitoso de una categoría.",
-            '<p class="mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;Se registró un nuevo usuario con la siguiente informacón.</p> 
-            <h4 class="text-center card-title"><b> Información de la categoría </b></h4>
-            <div class="d-flex justify-content-between border-bottom"> <p> Nombre</p> '.$datos_originales['nombre'].' </div>
-            <div class="d-flex justify-content-between border-bottom"> <p> Descripción</p> '.$datos_originales['descripcion'].' </div>
-            <div class="d-flex justify-content-between border-bottom"> <p> Estado</p> '.$datos_originales['estado'].' </div>');
-
-            
+        bitacora::bitacora("Registro exitoso de una categoría.","Se registró un nuevo usuario con la siguiente informacón:\n\n Nombre: ".$datos_originales['nombre']."\n Descripción: ".$datos_originales['descripcion']."\n Estado: ".$datos_originales['estado']." ");
         alert_model::alert_reg_success();
         
         exit();

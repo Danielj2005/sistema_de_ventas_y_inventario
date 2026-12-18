@@ -45,25 +45,19 @@ class presentacion_model extends modeloPrincipal {
                 <td class="col text-center"> </td>
                 <td class="col text-start"><?= $mostrar["presentacion"].' '.$mostrar["representacion"] ?></td>
                 <td class="col text-start"><?= $mostrar["descripcion"]; ?></td>
-                <?php if (modeloPrincipal::verificar_permisos_requeridos(['m_presentacion'])) { ?>
-                    <td scope="row" class="text-center">
-                        <?php 
-                            if ($mostrar["estado"] === "1") { ?>
-                                <button class="btn btn-outline-success bi-check-circle" title="estado de la presentación"></button>
-                            <?php } else { ?>
-                                <form action="../controlador/presentacion.php" method="post" class="SendFormAjax" data-type-form="update_estate" >
-                                    <input type="hidden" name="modulo" value="inactivo">          
-                                    <input type="hidden" name="UID" value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
-                                    <button 
-                                        class="btn btn-outline-danger bi-x-circle" 
-                                        title="estado de la presentación"
-                                        type="submit">
-                                    </button>
-                                </form>
-                            <?php }
-                        ?>
-                    </td>
-                <?php } ?>
+                <td scope="row" class="text-center">
+                    <?php if ($mostrar["estado"] === "1") { ?>
+                        <button class="btn btn-outline-success bi-check-circle" title="estado de la presentación"></button>
+                    <?php } else { ?>
+                        <form action="../controlador/presentacion.php" method="post" class="SendFormAjax" data-type-form="update_estate" >
+                            <input type="hidden" name="modulo" value="inactivo">          
+                            <input type="hidden" name="UID" value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
+                            <button class="btn btn-outline-danger bi-x-circle" 
+                                title="estado de la presentación" type="submit">
+                            </button>
+                        </form>
+                    <?php } ?>
+                </td>
             </tr>
         <?php  } 
     }

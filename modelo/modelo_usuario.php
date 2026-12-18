@@ -418,7 +418,7 @@ class model_user extends modeloPrincipal {
 
     public static function bitacora_modificacion_contraseña() {
 
-        bitacora::bitacora("Modificación exitosa del perfil de usuario.",'<p class="h2 mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;El usuario actualizó su contraseña.</p> ');
+        bitacora::bitacora("Modificación exitosa del perfil de usuario.","El usuario actualizó su contraseña");
     }
 
 

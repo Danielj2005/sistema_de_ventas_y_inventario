@@ -113,6 +113,7 @@ $consulta = modeloPrincipal::consultar("SELECT M.nombre as marca,
             </ul>
         </details>
     </div> 
-
-<?php };
+    
+<?php }; ?>
+</div> 
 

@@ -26,8 +26,6 @@
 <script type="text/javascript" src="assets/js/main.js"></script>
 
 <!-- lógica de los modales -->
-<script type="text/javascript" src="./js/configModal.js"></script>
-<script type="text/javascript" src="./js/modal.js"></script>
 <script type="text/javascript" src="./js/get_url.js"></script>
 
 <script type="text/javascript" src="./js/tiempo_inactividad.js"></script>

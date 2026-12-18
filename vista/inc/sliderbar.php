@@ -1,6 +1,6 @@
 <?php if ($_SESSION['dataUsuario']["primer_inicio"] == 0) { ?>
 
-  <aside id="sidebar" class="sidebar fixed top-0 z-40 h-screen pt-16 bg-[#fff] border-r border-gray-200 transition-transform dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between shadow-sm">
+  <aside id="sidebar" class="sidebar fixed top-0 z-n1 h-screen pt-16 bg-[#fff] border-r border-gray-200 transition-transform dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between shadow-sm">
     
     <!-- Contenedor scrolleable del menú -->
     <div class="h-full px-3 py-4 overflow-y-auto custom-scrollbar">

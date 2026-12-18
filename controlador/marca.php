@@ -1,7 +1,13 @@
 <?php 
 session_start();
 
-include_once "../include/modelos_include.php"; // se incluyen los modelos necesarios para la vista
+// se incluyen los modelos necesarios para la vista
+require_once __DIR__ ."/../modelo/modeloPrincipal.php";
+require_once __DIR__ ."/../modelo/categoria_model.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/alert_model.php";
+
+// modulo a trabajar
 
 // modulo a trabajar
 $modulo = modeloprincipal::limpiar_cadena($_POST["modulo"]);
@@ -46,10 +52,7 @@ if($modulo === "Guardar"){
         $datos_originales = mysqli_fetch_array($datos_originales);
         $datos_originales['estado'] = $datos_originales['estado'] == 1 ? 'Activo' : 'Inactivo';
 
-        bitacora::bitacora("Registro exitoso de una Marca.",
-        '<p class="mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;Se registró una Marca con la siguiente informacón.</p> 
-            <h4 class="text-center card-title"><b> Información de la Marca </b></h4>
-            <div class="d-flex justify-content-between border-bottom"> <p> Nombre</p> '.$datos_originales['nombre'].' </div>');
+        bitacora::bitacora("Registro exitoso de una Marca.","Se registró una Marca con la siguiente informacón.\n\nInformación de la Marca:\nNombre:\n ".$datos_originales['nombre']."");
 
         alert_model::alert_reg_success();
         exit();
@@ -61,86 +64,86 @@ if($modulo === "Guardar"){
 }
 
 
-$id_marca = modeloPrincipal::decryptionId($_POST["UID"]);
-$id_marca = modeloPrincipal::limpiar_cadena($id_marca);
+// $id_marca = modeloPrincipal::decryptionId($_POST["UID"]);
+// $id_marca = modeloPrincipal::limpiar_cadena($id_marca);
 
-if ($modulo === "activo") {
+// if ($modulo === "activo") {
     
-    $datos_originales = marca_model::consultar_por_id($id_marca);
-    $datos_originales = mysqli_fetch_array($datos_originales);
-    $datos_originales['estado'] = $datos_originales['estado'] == 1 ? 'Activo' : 'Inactivo';
+//     $datos_originales = marca_model::consultar_por_id($id_marca);
+//     $datos_originales = mysqli_fetch_array($datos_originales);
+//     $datos_originales['estado'] = $datos_originales['estado'] == 1 ? 'Activo' : 'Inactivo';
 
-    try {
-        $actualizar = marca_model::actualizar_estado("0", "$id_marca");
+//     try {
+//         $actualizar = marca_model::actualizar_estado("0", "$id_marca");
         
-        if (!$actualizar) {
-            alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al modificar el estado una categoría.","error");
-        }
+//         if (!$actualizar) {
+//             alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al modificar el estado una categoría.","error");
+//         }
 
-    } catch (Exception $e) {
-        alert_model::alerta_simple("Ocurrido un error!", "No se pudo modificar el estado la categoría debido a un error de consulta.", "error");
-        exit();
-    }
-    
-
-    // se realiza la bitácora con los datos del categoría a registrar
-    try {
-
-        $datos_actuales = marca_model::consultar_por_id($id_marca);
-        $datos_actuales = mysqli_fetch_array($datos_actuales);
-        $datos_actuales['estado'] = $datos_actuales['estado'] == 1 ? 'Activo' : 'Inactivo';
-        
-        $cambios = [
-            "nombre" => config_model::obtener_comparacion([$datos_originales['nombre'], $datos_originales['nombre']], [ $datos_actuales['nombre'], $datos_actuales['nombre']]),
-            "estado" => config_model::obtener_comparacion([$datos_originales['estado'], $datos_originales['estado']], [ $datos_actuales['estado'], $datos_actuales['estado']])
-        ];
-
-        marca_model::bitacora_modificar_estado_marca ($cambios);
-
-        alert_model::alert_mod_success();
-        exit();
-    } catch (Exception $e) {
-        alert_model::alert_mod_error();
-        exit();
-    }
-}
-
-if ($modulo === "inactivo") {
-
-    $datos_originales = marca_model::consultar_por_id($id_marca);
-    $datos_originales = mysqli_fetch_array($datos_originales);
-    $datos_originales['estado'] = $datos_originales['estado'] == 1 ? 'Activo' : 'Inactivo';
-
-    try {
-        $actualizar = marca_model::actualizar_estado("1", "$id_marca");
-        
-        if (!$actualizar) {
-            alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al modificar el estado una categoría.","error");
-        }
-    } catch (Exception $e) {
-        alert_model::alerta_simple("Ocurrido un error!", "No se pudo modificar el estado la categoría debido a un error de consulta.", "error");
-        exit();
-    }
+//     } catch (Exception $e) {
+//         alert_model::alerta_simple("Ocurrido un error!", "No se pudo modificar el estado la categoría debido a un error de consulta.", "error");
+//         exit();
+//     }
     
 
-    // se realiza la bitácora con los datos del categoría a registrar
-    try {
+//     // se realiza la bitácora con los datos del categoría a registrar
+//     try {
 
-        $datos_actuales = marca_model::consultar_por_id($id_marca);
-        $datos_actuales = mysqli_fetch_array($datos_actuales);
-        $datos_actuales['estado'] = $datos_actuales['estado'] == 1 ? 'Activa' : 'Inactiva';
+//         $datos_actuales = marca_model::consultar_por_id($id_marca);
+//         $datos_actuales = mysqli_fetch_array($datos_actuales);
+//         $datos_actuales['estado'] = $datos_actuales['estado'] == 1 ? 'Activo' : 'Inactivo';
+        
+//         $cambios = [
+//             "nombre" => config_model::obtener_comparacion([$datos_originales['nombre'], $datos_originales['nombre']], [ $datos_actuales['nombre'], $datos_actuales['nombre']]),
+//             "estado" => config_model::obtener_comparacion([$datos_originales['estado'], $datos_originales['estado']], [ $datos_actuales['estado'], $datos_actuales['estado']])
+//         ];
 
-        $cambios = [
-            "nombre" => config_model::obtener_comparacion([$datos_originales['nombre'], $datos_originales['nombre']], [ $datos_actuales['nombre'], $datos_actuales['nombre']]),
-            "estado" => config_model::obtener_comparacion([$datos_originales['estado'], $datos_originales['estado']], [ $datos_actuales['estado'], $datos_actuales['estado']])
-        ];
+//         marca_model::bitacora_modificar_estado_marca ($cambios);
 
-        marca_model::bitacora_modificar_estado_marca ($cambios);
+//         alert_model::alert_mod_success();
+//         exit();
+//     } catch (Exception $e) {
+//         alert_model::alert_mod_error();
+//         exit();
+//     }
+// }
 
-        alert_model::alert_mod_success();
-        exit();
-    } catch (Exception $e) {
-        alert_model::alert_mod_error();
-        exit();
-    }
-}
+// if ($modulo === "inactivo") {
+
+//     $datos_originales = marca_model::consultar_por_id($id_marca);
+//     $datos_originales = mysqli_fetch_array($datos_originales);
+//     $datos_originales['estado'] = $datos_originales['estado'] == 1 ? 'Activo' : 'Inactivo';
+
+//     try {
+//         $actualizar = marca_model::actualizar_estado("1", "$id_marca");
+        
+//         if (!$actualizar) {
+//             alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al modificar el estado una categoría.","error");
+//         }
+//     } catch (Exception $e) {
+//         alert_model::alerta_simple("Ocurrido un error!", "No se pudo modificar el estado la categoría debido a un error de consulta.", "error");
+//         exit();
+//     }
+    
+
+//     // se realiza la bitácora con los datos del categoría a registrar
+//     try {
+
+//         $datos_actuales = marca_model::consultar_por_id($id_marca);
+//         $datos_actuales = mysqli_fetch_array($datos_actuales);
+//         $datos_actuales['estado'] = $datos_actuales['estado'] == 1 ? 'Activa' : 'Inactiva';
+
+//         $cambios = [
+//             "nombre" => config_model::obtener_comparacion([$datos_originales['nombre'], $datos_originales['nombre']], [ $datos_actuales['nombre'], $datos_actuales['nombre']]),
+//             "estado" => config_model::obtener_comparacion([$datos_originales['estado'], $datos_originales['estado']], [ $datos_actuales['estado'], $datos_actuales['estado']])
+//         ];
+
+//         marca_model::bitacora_modificar_estado_marca ($cambios);
+
+//         alert_model::alert_mod_success();
+//         exit();
+//     } catch (Exception $e) {
+//         alert_model::alert_mod_error();
+//         exit();
+//     }
+// }
