@@ -2,8 +2,8 @@
 
 $cards = [
     "categories" => ["bi-grid","Categorías","addCategoria","listCategoria"],
-    "presentacion" => ["bi-rulers","Presentaciones","addPresentation","listpresentacion"],
-    "brands" => ["bi-award-fill","Marcas","addBrand","listbrands"],
+    "presentacion" => ["bi-rulers","Presentaciones","addPresentation","listPresentaciones"],
+    "brands" => ["bi-award-fill","Marcas","addBrand","listMarcas"],
 ];
 
 ?>

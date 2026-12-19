@@ -74,35 +74,29 @@ if ($permiso_productos) {  ?>
                                         </button>
                                         <div class="dropdown">
                                             <button class="rounded-2xl btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="bi bi-file-text"></i>
+                                                <i class="bi bi-filetype-pdf"></i>
                                                 <span>Exportar Lista (.PDF)</span>
                                             </button>
-                                            <ul class="dropdown-menu">
-                                                <li> <hr class="dropdown-divider"> </li>
+                                            <ul class="dropdown-menu dark:bg-slate-800 border dark:border-slate-400 rounded-2xl">
                                                 <li class="p-2 text-center">
-                                                    <a class="btn btn-outline-primary" target="_blank" href="./reportes/lista_productos.php">
-                                                        <i class="bi bi-file-text"></i> 
+                                                    <a class="btn-sm btn btn-primary rounded-full" target="_blank" href="./reportes/lista_productos.php">
                                                         <span>Todos los Productos</span>
                                                     </a>
                                                 </li>
-                                                <li> <hr class="dropdown-divider"> </li>
                                                 <li class="p-2 text-center">
                                                     <form action="./reportes/lista_productos.php" method="post" class="" target="_blank">
 														<input type="hidden" name="UUIDS" value="<?= modeloPrincipal::encryptionId("1") ?>">
                                                             
-                                                        <button type="submit" class="btn btn-outline-success">
-                                                            <i class="bi bi-file-text"></i> 
+                                                        <button type="submit" class="btn-sm btn btn-success rounded-full">
                                                             <span>Productos Con Stock</span>
                                                         </button>
                                                     </form>
                                                 </li>
-                                                <li> <hr class="dropdown-divider"> </li>
                                                 <li class="p-2 text-center">
                                                     <form action="./reportes/lista_productos.php" method="post" class="" target="_blank">
 														<input type="hidden" name="UUIDS" value="<?= modeloPrincipal::encryptionId("0") ?>">
                                                             
-                                                        <button type="submit" class="btn btn-outline-danger" >
-                                                            <i class="bi bi-file-text"></i> 
+                                                        <button type="submit" class="btn-sm btn btn-danger rounded-full" >
                                                             <span>Productos sin Stock</span>
                                                         </button>
                                                     </form>
@@ -154,6 +148,7 @@ if ($permiso_productos) {  ?>
 
             
             </script>
+
             <script type="text/javascript" src="./js/products/add_to_list.js"></script>
 
             <?php 
@@ -162,19 +157,11 @@ if ($permiso_productos) {  ?>
                 // componentes para la gestion de productos
                 require_once "./inc/products/add_product.php";
                 require_once "./inc/products/category/add_category.php"; 
+                require_once "./inc/products/category/list_category.php";
                 require_once "./inc/products/brand/add_brand.php"; 
+                require_once "./inc/products/brand/list_brand.php";
                 require_once "./inc/products/presentation/add_presentation.php"; 
-
-                // componentes para mobile / escritorio
-                if (!preg_match('/iPhone|Android/i', $userAgent)) {
-                    require_once "./inc/products/category/list_desktop.php"; 
-                    require_once "./inc/products/presentation/list_presentation.php";
-                    require_once "./inc/products/brand/list_desktop.php";
-                }else { 
-                    require_once "./inc/products/brand/list_mobile.php"; 
-                    require_once "./inc/products/category/list_mobile.php"; 
-                    require_once "./inc/products/presentation/list_presentation_mobile.php";
-                } 
+                require_once "./inc/products/presentation/list_presentation.php"; 
                 
                 // se incluyen los script de javascript a la vista 
                 require_once "./inc/scripts_include.php";

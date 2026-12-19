@@ -113,7 +113,7 @@
             </div>
 
             <div class="modal-footer">
-                <button id="btn_guardar_modal" type="submit" class="btn btn-success">Guardar</button>
+                <button form="registrar_producto" type="submit" class="btn btn-success">Guardar</button>
                 <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
             </div>
         </div>

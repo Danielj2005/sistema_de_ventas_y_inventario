@@ -3,9 +3,9 @@ session_start();
 
 // se incluyen los modelos necesarios para la vista
 require_once __DIR__ ."/../modelo/modeloPrincipal.php";
-require_once __DIR__ ."/../modelo/categoria_model.php";
 require_once __DIR__ ."/../modelo/bitacora_model.php";
 require_once __DIR__ ."/../modelo/alert_model.php";
+require_once __DIR__ ."/../modelo/marca_model.php";
 
 // modulo a trabajar
 

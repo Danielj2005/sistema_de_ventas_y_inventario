@@ -41,29 +41,12 @@ class category_model extends modeloPrincipal {
 
     public static function lista(){
         $consulta = self::consultar_categoria("*");
-        
-        // se guardan los datos en un array y se imprime
         $i = 1;
         while ( $mostrar = mysqli_fetch_array($consulta)) { ?>    
             <tr>
-                <td class="col text-center"></td>
+                <td class="col text-center"><?= $i++ ?></td>
                 <td class="col text-start"><?= $mostrar["nombre"]; ?></td>
                 <td class="col text-start"><?= $mostrar["descripcion"]; ?></td>
-                <td scope="row" class="text-center">
-                    <?php 
-                        if ($mostrar["estado"] === "1") { ?>
-                            <button class="btn btn-outline-success bi-check-circle" title="estado de la categoría"></button>
-                        <?php } else { ?>
-                            
-                            <form action="../controlador/categoria_controller.php" method="post" 
-                                class="SendFormAjax" data-type-form="update_estate" >
-                                    <input type="hidden" name="modulo" value="inactivo">          
-                                    <input type="hidden" name="UID" value="<?= modeloPrincipal::encryptionId($mostrar["id_categoria"]); ?>">
-                                    <button class="btn btn-outline-danger bi-x-circle" title="estado de la categoría" type="submit"></button>
-                            </form>
-                        <?php }
-                    ?>
-                </td>
             </tr>
         <?php  } 
     }
@@ -83,7 +66,7 @@ class category_model extends modeloPrincipal {
         $consulta = self::consultar_condicional("id_categoria, nombre","estado = 1 ORDER BY nombre");
         // se guardan los datos en un array y se imprime 
         while ( $mostrar = mysqli_fetch_array($consulta)) { ?>
-            <option value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
+            <option value="<?= modeloPrincipal::encryptionId($mostrar["id_categoria"]); ?>">
                 <?= $mostrar["nombre"]; ?>
             </option>
         <?php }

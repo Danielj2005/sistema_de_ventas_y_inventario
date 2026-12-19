@@ -94,17 +94,17 @@ class producto_model extends modeloPrincipal {
 
     
     public static function registrar ($codigo, $id_categorias, $nombre_producto, $id_presentaciones, $id_marcas) {
-
+        $registrar = null;
         for ($i = 0; $i < count($nombre_producto); $i++) {
 
             $code = ucwords(strtolower(modeloPrincipal::limpiar_cadena($codigo[$i])));
             $nombre = ucwords(strtolower(modeloPrincipal::limpiar_cadena($nombre_producto[$i])));
             $categoria = modeloPrincipal::decryptionId($id_categorias[$i]);
             $presentacion = modeloPrincipal::decryptionId($id_presentaciones[$i]);
-            $marca = modeloPrincipal::decryptionId(id: $id_marcas[$i]);
+            $marca = modeloPrincipal::decryptionId($id_marcas[$i]);
             $fecha = date("Y-m-d H:i:s");
 
-            $registrar = modeloPrincipal::InsertSQL("producto", "codigo, nombre_producto, id_marca, id_presentacion, id_categoria, stock_actual, fecha_ultima_actualizacion, estado" ,"'$code', '$nombre', $marca, $presentacion, $categoria, 0, '$fecha', 0");
+            $registrar = modeloPrincipal::InsertSQL("producto", "codigo, nombre_producto, id_marca, id_presentacion, id_categoria, stock_actual, fecha_ultima_actualizacion, estado" ,"'$code', '$nombre', $marca, $presentacion, $categoria, 0, 'NOW()', 0");
         }
         return $registrar;
     }
@@ -200,7 +200,7 @@ class producto_model extends modeloPrincipal {
             $colorText = "";
             $colorTextBg = "";
 
-            if ($mostrar["stock_actual"] > "0" && $mostrar["stock_actual"] < "30") {
+            if ($mostrar["stock_actual"] >= "0" && $mostrar["stock_actual"] < "30") {
 
                 $colorText = "text-danger";
                 $colorTextBg = "text-bg-danger";

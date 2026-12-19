@@ -1,14 +1,15 @@
 <?php 
 session_start();
 
-require_once "../modelo/modeloPrincipal.php"; // se incluye el modelo principal
-require_once "../modelo/configuracion_model.php"; // se incluye el modelo producto
-require_once "../modelo/productos_model.php"; // se incluye el modelo producto
-require_once "../modelo/alert_model.php"; // se incluye el modelo producto
-require_once "../modelo/bitacora_model.php"; // se incluye el modelo de bitacora
-require_once "../modelo/categoria_model.php"; // se incluye el modelo categoria
-require_once "../modelo/presentacion_model.php"; // se incluye el modelo presentacion
-require_once "../modelo/marca_model.php"; // se incluye el modelo de marcas
+// se incluyen los modelos necesarios para la vista
+require_once __DIR__ ."/../modelo/modeloPrincipal.php";
+require_once __DIR__ ."/../modelo/configuracion_model.php";
+require_once __DIR__ ."/../modelo/bitacora_model.php";
+require_once __DIR__ ."/../modelo/alert_model.php";
+require_once __DIR__ ."/../modelo/productos_model.php";
+require_once __DIR__ ."/../modelo/marca_model.php";
+require_once __DIR__ ."/../modelo/presentacion_model.php";
+require_once __DIR__ ."/../modelo/categoria_model.php";
 
 // modulo a trabajar
 modeloPrincipal::verificarModuloATrabajar("modulo");
@@ -41,11 +42,12 @@ if($modulo === 'Guardar'){
         $registrar = producto_model::registrar($code, $categoria, $nombre_producto, $presentacion, $marcas);
 
         if (!$registrar) {
-            alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al registrar un producto.","error");
+            alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al registrar un producto.","");
         }
 
     } catch (Exception $e) {
-        alert_model::alerta_simple("Ocurrido un error!", "No se pudo registrar el producto, revisa los datos e intenta nuevamente.","error");
+        echo $e;
+        alert_model::alerta_simple("Ocurrido un error!", "No se pudo registrar el producto, revisa los datos e intenta nuevamente.","");
         exit();
     }
 
@@ -59,31 +61,11 @@ if($modulo === 'Guardar'){
 
         for ( $i = 0;  $i < count($id_productos); $i++) {
 
-            $bitacora .= '<h4 class="text-center card-title"><b> Información del producto '.$code[$i].'</b></h4>
-                <div class="d-flex justify-content-between border-bottom mb-2">
-                    <p> Código</p>
-                    <span>'.$code[$i].'</span>
-                </div>
-                <div class="d-flex justify-content-between border-bottom mb-2">
-                    <p> Nombre</p>
-                    <span>'.modeloPrincipal::primeraLetraMayus($datos_productos_registrados['nombre'][$i]).'</span>
-                </div>
-                <div class="d-flex justify-content-between border-bottom mb-2">
-                    <p> Marca</p>
-                    <span>'.modeloPrincipal::primeraLetraMayus($datos_productos_registrados['marca'][$i]).'</span>
-                </div>
-                <div class="d-flex justify-content-between border-bottom mb-2">
-                    <p> Formato</p>
-                    <span>'.modeloPrincipal::primeraLetraMayus($datos_productos_registrados['presentacion'][$i]).'</span>
-                </div>
-                <div class="d-flex justify-content-between border-bottom mb-2">
-                    <p> Categoría</p>
-                    <span class="text-primary fw-bold mb-1">'.modeloPrincipal::primeraLetraMayus($datos_productos_registrados['categoria'][$i]).'</span>
-                </div>';
+            $bitacora .= "Información del producto".$code[$i]."\nCódigo: ".$code[$i]."\nNombre: ".modeloPrincipal::primeraLetraMayus($datos_productos_registrados['nombre'][$i])."\nMarca: ".modeloPrincipal::primeraLetraMayus($datos_productos_registrados['marca'][$i])."\nFormato: ".modeloPrincipal::primeraLetraMayus($datos_productos_registrados['presentacion'][$i])."\nCategoría: ".modeloPrincipal::primeraLetraMayus($datos_productos_registrados['categoria'][$i])."\n\n\n\n";
 
         }
         
-        bitacora::bitacora("Registro Exitoso de uno o más Productos.",'<p class="mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;El usuario registró los siguientes productos.</p>'.$bitacora.'');
+        bitacora::bitacora("Registro Exitoso de uno o más Productos.","El usuario registró los siguientes productos.\n\n $bitacora");
         
         if ($vista == 1) {
             alert_model::alerta_condicional("¡Registro Exitoso!","Los Datos Se Registraron Correctamente", "success","document.querySelector('.btn-danger').click();");

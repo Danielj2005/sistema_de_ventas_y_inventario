@@ -37,27 +37,12 @@ class presentacion_model extends modeloPrincipal {
             R.nombre AS representacion, R.descripcion, P.estado
             FROM presentacion AS P 
             INNER JOIN representacion AS R ON R.id = P.id_representacion ORDER BY representacion");
-        
-        // se guardan los datos en un array y se imprime
         $i = 1;
         while ( $mostrar = mysqli_fetch_array($consulta)) { ?>    
             <tr>
-                <td class="col text-center"> </td>
+                <td class="col text-center"><?= $i++ ?></td>
                 <td class="col text-start"><?= $mostrar["presentacion"].' '.$mostrar["representacion"] ?></td>
                 <td class="col text-start"><?= $mostrar["descripcion"]; ?></td>
-                <td scope="row" class="text-center">
-                    <?php if ($mostrar["estado"] === "1") { ?>
-                        <button class="btn btn-outline-success bi-check-circle" title="estado de la presentación"></button>
-                    <?php } else { ?>
-                        <form action="../controlador/presentacion.php" method="post" class="SendFormAjax" data-type-form="update_estate" >
-                            <input type="hidden" name="modulo" value="inactivo">          
-                            <input type="hidden" name="UID" value="<?= modeloPrincipal::encryptionId($mostrar["id"]); ?>">
-                            <button class="btn btn-outline-danger bi-x-circle" 
-                                title="estado de la presentación" type="submit">
-                            </button>
-                        </form>
-                    <?php } ?>
-                </td>
             </tr>
         <?php  } 
     }
@@ -82,7 +67,7 @@ class presentacion_model extends modeloPrincipal {
         $consulta = modeloPrincipal::consultar("SELECT P.id, P.cantidad AS presentacion, R.nombre AS representacion
             FROM presentacion AS P 
             INNER JOIN representacion AS R ON R.id = P.id_representacion
-            WHERE P.estado = 1 ORDER BY representacion
+            WHERE P.estado = 1 ORDER BY presentacion
         ");
 
         // se guardan los datos en un array y se imprime
