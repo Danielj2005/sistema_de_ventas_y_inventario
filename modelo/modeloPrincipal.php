@@ -306,8 +306,7 @@ class modeloPrincipal {
     }
 
     public static function obtener_precio_dolar(){
-        $id_dolar = self::obtener_id_precio_dolar();
-        $precio_dolar_actual = mysqli_fetch_array(modeloPrincipal::consultar("SELECT dolar from dolar WHERE id_dolar = $id_dolar "))['dolar'];
+        $precio_dolar_actual = mysqli_fetch_array(modeloPrincipal::consultar("SELECT MAX(dolar) as dolar from dolar"))['dolar'];
         return $precio_dolar_actual;
     }
     
@@ -404,23 +403,21 @@ class modeloPrincipal {
 
         try {
             $consul = self::consultar("SELECT f.id FROM funciones_rol as fr
-                INNER join funcion as f on f.id = fr.id_funcion 
+                INNER join funcion as f on f.id = fr.id_funcion
                 WHERE f.codigo = '$modulo' and fr.id_rol = $idRol");
-                
+
             if (mysqli_num_rows($consul) > 0) {
                 return true;
             }
         } catch (\Throwable $th) {
-            alert_model::alerta_simple("¡Error!", "No tienes permisos para acceder a este módulo.", "error");
+            alert_model::alerta_simple("¡Error!", "No tienes permisos para acceder a este módulo.", "");
             exit();
         }
-
         return false;
     }
 
 
     public static function verificar_permiso_a_controlador ($string) {
-
         if (!array_key_exists("$string", $_SESSION['permisos'])) {
             // Si no tiene el permiso, denegar inmediatamente.
             die('Error: Acceso no autorizado para generar ventas.'); 

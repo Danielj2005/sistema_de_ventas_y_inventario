@@ -91,8 +91,7 @@ $consulta = modeloPrincipal::consultar("SELECT M.nombre as marca,
                                 em_icon="bi-pencil-square"
                                 data-bs-toggle="modal"
                                 data-bs-target="#em_lists"
-                                <?= $query["stock_actual"] == "0" || $query["stock_actual"] === null ? "disabled" : '' ?>
-                                class="text-sm em_trigger btn btn-warning">
+                                class="em_trigger text-sm btn btn-warning">
                                     <i class="<?= ICONO_MODIFICAR ?>"></i>
                                     Editar
                             </button>

@@ -1,9 +1,9 @@
 <?php
 
 $cards = [
-    "categories" => ["bi-grid","Categorías","addCategoria","listCategoria"],
-    "presentacion" => ["bi-rulers","Presentaciones","addPresentation","listPresentaciones"],
-    "brands" => ["bi-award-fill","Marcas","addBrand","listMarcas"],
+    "categories" => ["bi-grid","Categorías","addCategoria", "../api/products/list_category.php", "Lista de Categorías"],
+    "presentacion" => ["bi-rulers","Presentaciones","addPresentation", "../api/products/list_presentation.php", "Lista de Presentaciones"],
+    "brands" => ["bi-award-fill","Marcas","addBrand", "../api/products/list_brand.php", "Lista de Marcas"],
 ];
 
 ?>
@@ -28,8 +28,13 @@ $cards = [
             </div>
 
             <div class="text-center mb-2">
-                <button data-bs-toggle="modal" data-bs-target="#<?= $value[3]; ?>" type="button" 
-                    class="text-sm rounded-2xl btn_modal btn btn btn-secondary">
+                <button em_url="<?= $value[3]; ?>" 
+                    em_title="<?= $value[4]; ?>"
+                    em_icon="<?= $value[0]; ?>"
+                    em_trigger="list"
+                    data-bs-toggle="modal"
+                    data-bs-target="#em_lists"
+                    class="em_trigger text-sm rounded-2xl btn btn-secondary">
                         <i class="bi bi-list-task"></i> 
                         <span class="">Lista</span>
                 </button>

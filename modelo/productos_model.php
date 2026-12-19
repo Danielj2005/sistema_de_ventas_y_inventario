@@ -104,7 +104,7 @@ class producto_model extends modeloPrincipal {
             $marca = modeloPrincipal::decryptionId($id_marcas[$i]);
             $fecha = date("Y-m-d H:i:s");
 
-            $registrar = modeloPrincipal::InsertSQL("producto", "codigo, nombre_producto, id_marca, id_presentacion, id_categoria, stock_actual, fecha_ultima_actualizacion, estado" ,"'$code', '$nombre', $marca, $presentacion, $categoria, 0, 'NOW()', 0");
+            $registrar = modeloPrincipal::InsertSQL("producto", "codigo, nombre_producto, id_marca, id_presentacion, id_categoria, stock_actual, fecha_ultima_actualizacion, estado" ,"'$code', '$nombre', $marca, $presentacion, $categoria, 0, '$fecha', 0");
         }
         return $registrar;
     }
@@ -256,7 +256,6 @@ class producto_model extends modeloPrincipal {
                         em_icon="bi-pencil-square"
                         data-bs-toggle="modal"
                         data-bs-target="#em_lists"
-                        <?= $mostrar["stock_actual"] == "0" || $mostrar["stock_actual"] === null ? "disabled" : '' ?>
                         class="em_trigger btn btn-warning">
                             <i class="<?= ICONO_MODIFICAR ?>"></i>
                     </button>
@@ -316,12 +315,10 @@ class producto_model extends modeloPrincipal {
         return true;
     }
 
-    public static function actualizar_producto($price, $id_producto){
+    public static function actualizar_producto($fields, $id_producto){
         // se comprueba que no exista un registro con los mismos datos
         
-        $fecha = date("Y-m-d H:i:s");
-
-        if (!modeloprincipal::UpdateSQL("producto", "precio_venta = '$price', fecha_ultima_actualizacion = '$fecha'", "id_producto = $id_producto")) {
+        if (!modeloprincipal::UpdateSQL("producto", $fields, "id_producto = $id_producto")) {
             return false;
         }
         return true;
@@ -571,7 +568,6 @@ class producto_model extends modeloPrincipal {
                     <button type="button" id="startButton" class="bi-qr-code-scan input-group-text"></button>
                     <input type="text" minlength="2" maxlength="13" class="form-control form-control-sm" name="code[]" id="code<?= $rand ?>" placeholder="Escribe el código del producto" autocomplete="off">
                 </div>
-                                        
             </td>
             <td class="col text-center">
 
@@ -586,7 +582,6 @@ class producto_model extends modeloPrincipal {
                         <?php marca_model::optionsValueId(); ?> 
                     </select>
                 </div>
-                                        
             </td>
             <td class="col text-center">
 
@@ -612,13 +607,4 @@ class producto_model extends modeloPrincipal {
     <?php 
     }
 
-    public static function bitacora_registro_productos ($cambios) {
-        
-        bitacora::bitacora("Modificación exitosa del estado de una categoría.",'<p class="mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp; Se modificó el estado de una categoría con la siguiente informacón.</p> 
-            <h4 class="text-center card-title"><b> Información de la categoría </b></h4>
-            <div class="d-flex justify-content-between border-bottom"> <p> Nombre</p> '.$cambios['nombre'].' </div>
-            <div class="d-flex justify-content-between border-bottom"> <p> Descripción</p> '.$cambios['descripcion'].' </div>
-            <div class="d-flex justify-content-between border-bottom"> <p> Estado</p> '.$cambios['estado'].' </div>');
-        
-    }
 }

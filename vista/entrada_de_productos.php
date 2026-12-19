@@ -541,7 +541,7 @@ if ($entrada) {   ?>
 			// se incluyen los script de javascript a la vista 
 			include_once "./inc/scripts_include.php"; 
 
-			model_user::validar_sesion_activa($id_usuario);
+			model_user::validar_sesion_activa();
 			config_model::verificar_actualizacion_configuracion();
 		?>
 

@@ -46,7 +46,6 @@ if($modulo === 'Guardar'){
         }
 
     } catch (Exception $e) {
-        echo $e;
         alert_model::alerta_simple("Ocurrido un error!", "No se pudo registrar el producto, revisa los datos e intenta nuevamente.","");
         exit();
     }
@@ -87,10 +86,16 @@ if($modulo === 'Modificar'){
     $id_producto = modeloPrincipal::decryptionId($_POST["id"]);
     $id_producto = modeloPrincipal::limpiar_cadena($id_producto);
 
-    $price = modeloPrincipal::limpiar_cadena($_POST['precio']);
+    $price = modeloPrincipal::limpiar_cadena($_POST['precio_venta']) ?? null;
+
+    $code = modeloPrincipal::limpiar_cadena($_POST['code']); // codigo de barras (opcional)
+    $nombre_producto = modeloPrincipal::limpiar_cadena($_POST['nombre_producto']);
+    $marcas = modeloPrincipal::decryptionId($_POST['marcas']);
+    $presentacion = modeloPrincipal::decryptionId($_POST['presentacion']);
+    $categoria =modeloPrincipal::decryptionId( $_POST['categoria']);
 
     // Se verifica que no se hayan recibido campos vacíos.
-    modeloPrincipal::validar_campos_vacios([$price, $id_producto]);
+    modeloPrincipal::validar_campos_vacios([ $id_producto,$code, $nombre_producto, $marcas, $presentacion, $categoria]);
 
     $datos_producto_original = [
         'codigo' => [],
@@ -120,36 +125,38 @@ if($modulo === 'Modificar'){
 
         $datos_producto = mysqli_fetch_array(producto_model::consultar_por_id($id_producto));
         
-        $datos_producto_original['codigo'] = [$datos_producto['codigo'], $datos_producto['codigo']];
-        $datos_producto_original['nombre_producto'] = [$datos_producto['nombre_producto'], $datos_producto['nombre_producto']];
-        $datos_producto_original['marca'] = [$datos_producto['marca'], $datos_producto['marca']];
-
-        $datos_producto_original['presentacion'] = [$datos_producto['presentacion']." ".$datos_producto['representacion'], $datos_producto['presentacion']." ".$datos_producto['representacion']];
+        $datos_producto_original['codigo'] = $datos_producto['codigo'];
+        $datos_producto_original['nombre_producto'] = $datos_producto['nombre_producto'];
         
-        $datos_producto_original['categoria'] = [$datos_producto['categoria'], $datos_producto['categoria']];
+        $datos_producto_original['marca'] = $datos_producto['marca'];
+
+        $datos_producto_original['presentacion'] = $datos_producto['presentacion']." ".$datos_producto['representacion'];
+        $datos_producto_original['categoria'] = $datos_producto['categoria'];
 
         $fecha = date("d-m-Y h:i:a", strtotime($datos_producto['fecha_ultima_actualizacion']));
-        $datos_producto_original['fecha'] = [$fecha, $fecha];
-        $datos_producto_original['precio_venta'] = [$datos_producto['precio_venta'], $datos_producto['precio_venta']." $"];
+        $datos_producto_original['fecha'] = $fecha;
+        $datos_producto_original['precio_venta'] =  $datos_producto['precio_venta']." $";
 
         $estado = ($datos_producto['estado'] == '1') ? 'Activo' : 'Inactivo' ;
-        $datos_producto_original['estado'] = [$estado, $estado];
+        $datos_producto_original['estado'] = $estado;
         
     } catch (Exception $e) {
-        alert_model::alerta_simple("Ocurrido un error!", "No se pudo procesar la información actual del producto, revisa los datos e intenta nuevamente.","error");
+        alert_model::alerta_simple("Ocurrido un error!", "No se pudo procesar la información actual del producto, revisa los datos e intenta nuevamente.","");
         exit();
     }
-
     // se modifican los datos del producto
     try {
-        $actualizar = producto_model::actualizar_producto($price, $id_producto);
-
-        if (!$actualizar) {
-            alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al actualizar el precio de un producto.","error");
-        }
-
+        $fecha = date("Y-m-d H:i:s");
+        $price = $price == null ? $datos_producto_original['precio_venta'] : $price;
+        $actualizar = producto_model::actualizar_producto(
+            "codigo = '$code', nombre_producto = '$nombre_producto', id_marca = $marcas, id_presentacion = $presentacion, id_categoria = $categoria, precio_venta = '$price', fecha_ultima_actualizacion = '$fecha'",
+            $id_producto);
+            if (!$actualizar) {
+                alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al actualizar el precio de un producto.","");
+                }
+                
     } catch (Exception $e) {
-        alert_model::alerta_simple("Ocurrido un error!", "No se pudo actualizar el precio del producto, revisa los datos e intenta nuevamente.","error");
+        alert_model::alerta_simple("Ocurrido un error!", "No se pudo actualizar el producto, revisa los datos e intenta nuevamente.","");
         exit();
     }
 
@@ -158,48 +165,32 @@ if($modulo === 'Modificar'){
         
         $datos_producto = mysqli_fetch_array(producto_model::consultar_por_id($id_producto));
 
-        
-        $datos_producto_nuevo['codigo'] = [$datos_producto['codigo'],$datos_producto['codigo']];
-        $datos_producto_nuevo['nombre_producto'] = [$datos_producto['nombre_producto'],$datos_producto['nombre_producto']];
-        $datos_producto_nuevo['marca'] = [$datos_producto['marca'],$datos_producto['marca']];
+        $datos_producto_nuevo['codigo'] = $datos_producto['codigo'];
+        $datos_producto_nuevo['nombre_producto'] = $datos_producto['nombre_producto'];
+        $datos_producto_nuevo['marca'] = $datos_producto['marca'];
 
-        $datos_producto_nuevo['presentacion'] = [$datos_producto['presentacion']." ".$datos_producto['representacion'], $datos_producto['presentacion']." ".$datos_producto['representacion']];
-        $datos_producto_nuevo['categoria'] = [$datos_producto['categoria'],$datos_producto['categoria']];
+        $datos_producto_nuevo['presentacion'] = $datos_producto['presentacion']." ".$datos_producto['representacion'];
+        $datos_producto_nuevo['categoria'] = $datos_producto['categoria'];
 
         $fecha = date("d-m-Y h:i:a", strtotime($datos_producto['fecha_ultima_actualizacion']));
-        $datos_producto_nuevo['fecha'] = [$fecha, $fecha];
-        $datos_producto_nuevo['precio_venta'] = [$datos_producto['precio_venta'],$datos_producto['precio_venta']." $"];
-        $datos_producto_nuevo['estado'] = [$datos_producto['estado'],$datos_producto['estado']];
+        $datos_producto_nuevo['fecha'] = $fecha;
+        $datos_producto_nuevo['precio_venta'] = $datos_producto['precio_venta']." $";
+        $datos_producto_nuevo['estado'] = $datos_producto['estado'];
 
         $estado = ($datos_producto['estado'] == '1') ? 'Activo' : 'Inactivo' ;
-        $datos_producto_nuevo['estado'] = [$estado, $estado];
+        $datos_producto_nuevo['estado'] = $estado;
 
-        $cambios = [
-            "codigo" => config_model::obtener_comparacion($datos_producto_original['codigo'], $datos_producto_nuevo['codigo']),
-            "nombre_producto" => config_model::obtener_comparacion($datos_producto_original['nombre_producto'], $datos_producto_nuevo['nombre_producto']),
-            "marca" => config_model::obtener_comparacion($datos_producto_original['marca'], $datos_producto_nuevo['marca']),
+        $bitacora = "Información del producto ".$datos_producto_original['codigo'][0]."\n\n
+            Código: ".$datos_producto_original['codigo']." => ".$datos_producto_nuevo['codigo']."\n
+            Nombre: ".$datos_producto_original['nombre_producto']." => ".$datos_producto_nuevo['nombre_producto']."\n
+            Marca: ".$datos_producto_original['marca']." => ".$datos_producto_nuevo['marca']."\n
+            Formato: ".$datos_producto_original['presentacion']." => ".$datos_producto_nuevo['presentacion']."\n
+            Categoría: ".$datos_producto_original['categoria']." => ".$datos_producto_nuevo['categoria']."\n
+            Precio ($): ".$datos_producto_original['precio_venta']." => ".$datos_producto_nuevo['precio_venta']."\n
+            Última Actualización: ".$datos_producto_original['fecha']." => ".$datos_producto_nuevo['fecha']."\n
+            Estado: ".$datos_producto_original['estado']." => ".$datos_producto_nuevo['estado']."";
 
-            "presentacion" => config_model::obtener_comparacion($datos_producto_original['presentacion'], $datos_producto_nuevo['presentacion']),
-            "representacion" => config_model::obtener_comparacion($datos_producto_original['representacion'], $datos_producto_nuevo['representacion']),
-            "categoria" => config_model::obtener_comparacion($datos_producto_original['categoria'], $datos_producto_nuevo['categoria']),
-
-            "fecha" => config_model::obtener_comparacion($datos_producto_original['fecha'], $datos_producto_nuevo['fecha']),
-            "precio_venta" => config_model::obtener_comparacion($datos_producto_original['precio_venta'], $datos_producto_nuevo['precio_venta']),
-            "estado" => config_model::obtener_comparacion($datos_producto_original['estado'], $datos_producto_nuevo['estado']),
-        ];
-
-
-        $bitacora = '<h4 class="text-center card-title"><b> Información del producto '.$datos_producto_original['codigo'][0].'</b></h4>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Código</p> '.$cambios['codigo'].' </div>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Nombre</p> '.$cambios['nombre_producto'].' </div>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Marca</p> '.$cambios['marca'].' </div>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Formato</p> '.$cambios['presentacion'].' </div>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Categoría</p> '.$cambios['categoria'].' </div>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Precio ($)</p> '.$cambios['precio_venta'].' </div>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Fecha y Hora de la Actualizacion</p> '.$cambios['fecha'].' </div>
-            <div class="d-flex justify-content-between border-bottom mb-2"> <p> Estado</p> '.$cambios['estado'].' </div>';
-
-        bitacora::bitacora("Modificación Exitosa de un Producto.",'<p class="mb-3 text-primary-emphasis text-center"><i class="bi bi-exclamation-circle-fill"></i>&nbsp;El usuario modificó el siguiente producto.</p>'.$bitacora.'');
+        bitacora::bitacora("Modificación Exitosa de un Producto.","El usuario modificó el siguiente producto.\n\n $bitacora");
         
         alert_model::alert_mod_success();
         exit();

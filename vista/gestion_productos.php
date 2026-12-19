@@ -35,15 +35,15 @@ if ($permiso_productos) {  ?>
             <title>Gestión de Productos</title> 
             <?php 
                 // se incluyen los meta datos 
-                include_once "../include/meta_include.php"; 
+                include_once "./inc/meta_include.php"; 
                 // se incluyen los estilos css y sus librerias a la vista
-                include_once "../include/css_include.php";
+                include_once "./inc/css_include.php";
             ?>
         </head>
         <body class="dark:bg-gray-900 bg-gray-400/20 ">
             <?php
                 // se incluye el header / encabezado a la vista
-                include_once "../include/header.php";
+                include_once "./inc/header.php";
                 // se incluye el menu lateral a la vista 
                 include_once "./inc/sliderbar.php";
             ?>
@@ -156,12 +156,9 @@ if ($permiso_productos) {  ?>
                 
                 // componentes para la gestion de productos
                 require_once "./inc/products/add_product.php";
-                require_once "./inc/products/category/add_category.php"; 
-                require_once "./inc/products/category/list_category.php";
+                require_once "./inc/products/category/add_category.php";
                 require_once "./inc/products/brand/add_brand.php"; 
-                require_once "./inc/products/brand/list_brand.php";
                 require_once "./inc/products/presentation/add_presentation.php"; 
-                require_once "./inc/products/presentation/list_presentation.php"; 
                 
                 // se incluyen los script de javascript a la vista 
                 require_once "./inc/scripts_include.php";

@@ -22,7 +22,7 @@ function getPrice() {
         }
 
         // Cerrar cURL
-        curl_close($ch);
+        // curl_close($ch);
 
         // Cargar el HTML en DOMDocument
         $dom = new DOMDocument();

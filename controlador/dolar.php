@@ -3,7 +3,6 @@ session_start();
 // se incluyen los modelos necesarios para la vista
 require_once __DIR__ ."/../modelo/modeloPrincipal.php";
 require_once __DIR__ ."/../modelo/bitacora_model.php";
-require_once __DIR__ ."/../modelo/bitacora_model.php";
 require_once __DIR__ ."/../modelo/alert_model.php";
 require_once __DIR__ ."/../modelo/configuracion_model.php";
 
@@ -27,13 +26,13 @@ if (modeloPrincipal::verificar_datos("[0-9\.]{2,8}", $priceUpdate)) {
     exit();
 }
 
-$verificarExistencias = modeloPrincipal::consultar("SELECT * FROM dolar");
+$verificarExistencias = modeloPrincipal::consultar("SELECT MAX(dolar) as dolar FROM dolar");
 
-if (mysqli_num_rows($verificarExistencias) > 1) {
+if (mysqli_num_rows($verificarExistencias) > 0) {
     $datos_dolar = mysqli_fetch_array($verificarExistencias);
-
+    
     if ($priceUpdate == $datos_dolar['dolar']) {
-        alert_model::alerta_simple("¡Ocurrio un error!","El precio ingresado es igual al precio actual, por favor ingrese un precio diferente para actualizar la tasa del dolar.","error");
+        alert_model::alerta_simple("¡Alerta!","La tasa se encuentra actualizada.","");
         exit();
     }
 
@@ -41,10 +40,7 @@ if (mysqli_num_rows($verificarExistencias) > 1) {
     $datos_originales = modeloPrincipal::consultar("SELECT * FROM dolar WHERE id_dolar = $id_dolar_original");
     $datos_originales = mysqli_fetch_array($datos_originales);
 }else{
-    $datos_originales = [
-        'dolar' => 'N/A',
-        'fecha_precio' => 'N/A'
-    ];
+    $datos_originales = [ 'dolar' => 'N/A', 'fecha_precio' => 'N/A' ];
 }
 
 
@@ -53,11 +49,13 @@ try {
     $registrar = modeloPrincipal::InsertSQL("dolar","dolar, fecha_precio","'$priceUpdate','$fecha_precio'");
     
     if (!$registrar) {
-        alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al registrar la tasa del dolar debido a un error de consulta.","error");
+        alert_model::alerta_simple("¡Ocurrió un error!","ocurrio un error al registrar la tasa del dolar debido a un error de consulta.","");
     }
 
 } catch (Exception $e) {
-    alert_model::alerta_simple("Ocurrido un error!", "No se pudo registrar la tasa del dolar.", "error");
+    echo $e;
+
+    alert_model::alerta_simple("Ocurrido un error!", "No se pudo registrar la tasa del dolar.", "");
     exit();
 }
 
@@ -66,20 +64,14 @@ try {
 try {
     $id_dolar = modeloPrincipal::obtener_id_recien_registrado("id_dolar","dolar");
     
-    $datos_actual = modeloPrincipal::consultar("SELECT * FROM dolar WHERE id_dolar = $id_dolar");
-    $datos_actual = mysqli_fetch_array($datos_actual);
+    $datos_actual = mysqli_fetch_array(modeloPrincipal::consultar("SELECT * FROM dolar WHERE id_dolar = $id_dolar"));
 
     $fechaOriginal = date("d-m-Y / h:i:a", strtotime($datos_originales['fecha_precio']));
     $fechaActual = date("d-m-Y / h:i:a", strtotime($datos_actual['fecha_precio']));
 
-    $cambios = [
-        "tasa" => config_model::obtener_comparacion([$datos_originales['dolar'], $datos_originales['dolar']." bs"], [ $datos_actual['dolar'], $datos_actual['dolar']." bs"]),
-        "fecha" => config_model::obtener_comparacion([$fechaOriginal, $fechaOriginal], [$fechaActual, $fechaActual]),
-    ];
+    bitacora::bitacora("Actualización Exitosa de la Tasa del Dolar.", "El usuario actualizó la Tasa del Dolar de Manera ".$manera.".\n\nTasa de cotización: ".$priceUpdate." => ".$datos_actual['dolar']."\n Fecha y Hora: ".$fechaOriginal." => ".$fechaActual."");
 
-    bitacora::bitacora("Actualización Exitosa de la Tasa del Dolar.",'El usuario actualizó la Tasa del Dolar de Manera '.$manera.'. Tasa de cotización: '.$cambios['tasa'].' Fecha y Hora: '.$cambios['fecha'].'');
-
-    alert_model::alerta_condicional("¡Actualización de la Tasa Exitosa!","La Tasa se Actualizó y se Registró Exitosamente","success");
+    alert_model::alerta_condicional("¡Actualización de la Tasa Exitosa!","La Tasa se Actualizó y se Registró Exitosamente","");
     exit();
 } catch (Exception $e) {
     alert_model::alert_mod_error();

@@ -21,15 +21,17 @@ model_user::verificar_primer_inicio();
     <!-- titulo -->
     <title>Panel de Control</title>
     <!-- metadatos -->  
-    <?php include_once "../include/meta_include.php";
+    <?php 
+      include_once "./inc/meta_include.php";
       // estilos y librerias css
-      include_once "../include/css_include.php";
+      include_once "./inc/css_include.php";
     ?>
   </head>
   
   <body class="dark:bg-gray-900 bg-gray-400/20 ">
     <?php   
-      include_once "../include/header.php"; 
+      // se incluye el header / encabezado a la vista
+      include_once "./inc/header.php";
       include_once "./inc/sliderbar.php";
 
       $total_ventas_del_dia = venta_model::totales_ventas_del_dia();
@@ -39,7 +41,7 @@ model_user::verificar_primer_inicio();
     ?>
     <main id="main" class="p-4 sm:p-6 lg:p-8 mt-16 transition-all duration-300">
       <div class="mb-6">
-        <h1 class="mb-2 text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de Control <?= $_SESSION['dataUsuario']['id_rol']  ?></h1>
+        <h1 class="mb-2 text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de Control</h1>
         <span class="text-sm font-bold rounded-2xl text-white py-2 px-3 bg-emerald-600 dark:text-slate-400 mt-1">Resumen de la actividad y ventas del día.</span>
       </div> 
 
@@ -104,15 +106,15 @@ model_user::verificar_primer_inicio();
               </tbody>
             </table>
           </div>
+        </div>
 
-    </div>
-
-    </section>
+      </section>
     </main>
     
     <?php   
       include_once "./modal/plantillaModalCustom.php";
       include_once "./inc/scripts_include.php";
+      include_once "./inc/update_dolar.php";
       
       model_user::validar_sesion_activa();
       

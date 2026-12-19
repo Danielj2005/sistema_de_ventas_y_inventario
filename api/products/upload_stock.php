@@ -14,10 +14,68 @@ if (!isset($_GET['UID'])) {
 $id = modeloPrincipal::decryptionId($_GET["UID"]);
 $id = modeloPrincipal::limpiar_cadena($id);
 
+$stmt = $conn->prepare("SELECT M.nombre as marca, 
+    PS.cantidad AS presentacion, R.nombre AS representacion, P.stock_actual, P.precio_venta,
+    P.id_producto, P.codigo, P.nombre_producto, P.id_marca, C.nombre AS categoria, P.fecha_ultima_actualizacion,
+    (SELECT MAX(dolar) FROM dolar) AS tasa
+    FROM producto AS P
+    INNER JOIN categoria AS C ON C.id_categoria = P.id_categoria 
+    INNER JOIN presentacion AS PS ON PS.id = P.id_presentacion
+    INNER JOIN representacion AS R ON R.id = PS.id_representacion
+    INNER JOIN marca AS M ON M.id = P.id_marca
+    WHERE P.id_producto = ?");
+
+$stmt->bindParam(1, $id);
+$stmt->execute();
+
+$product = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$query = $product[0];
 ?> 
 
 <form  id="em_form"  action="../controlador/registrar_entrada.php" method="post" class="SendFormAjax" data-type-form="update">   
     <input type="hidden" name="modulo" value="Guardar">
+
+    <div id="list_mobile_productos" class="w-full mb-3 text-center flex flex-wrap justify-center gap-2 p-3 rounded-2xl">
+
+
+        <div class="border dark:border-slate-400 w-full text-center bg-[#fff] dark:bg-slate-800 rounded-2xl">
+            
+            <div class="flex items-center gap-3 px-3">
+                <i class="bi bi-box-seam-fill text-lg <?= $colorText ?>  dark:text-slate-400 group-open/dropdown:text-blue-600 dark:group-open/dropdown:text-blue-400"></i>
+                
+                <div class="text-start py-4">
+                    <p class="text-md font-bold "><?= $query['codigo']; ?></p>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-md"><?= $query['nombre_producto']." / ".$query['marca'] ?></span>
+                        <span class="text-md dark:text-slate-200 rounded-2xl font-bold bg-emerald-500/60 px-3">
+                            <?= $query['precio_venta'] < 1 ? " $0" : $query['precio_venta']."$" ?>
+                        </span>
+                    </div>
+                    <p class="text-md mb-3">
+                        <?= $query['presentacion']." ".$query['representacion']; ?>
+                    </p>
+                    <p class="text-sm mb-3">
+                        <i class="bi bi-list dark:text-gray-400"></i>
+                        Categoría: 
+                        <span class="dark:text-gray-200 border border-slate-600 p-2 rounded-full">
+                            <?= $query['categoria']; ?>
+                        </span>
+                    </p>
+                    <span class="text-sm  dark:text-gray-400 mb-3">
+                        <i class="bi bi-clock dark:text-gray-400"></i>
+
+                        Última actualización: 
+                        
+                        <span class="dark:text-gray-300">
+                            <?php echo date("d-m-Y", strtotime($query['fecha_ultima_actualizacion'])); ?>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div> 
+        
+
+    </div> 
 
     <label class="form-label dark:text-slate-300">Tipo de Compra <span style="color:#f00;">*</span></label>
     <div class="col-12 col-md-12 mb-3">
@@ -66,41 +124,24 @@ $id = modeloPrincipal::limpiar_cadena($id);
     </fieldset>
 
     <!-- datos de el (los) producto(s) comprados al proveedor -->
-
-    <div class="col-12 row align-items-center mb-1 row m-0">
-        <h5 class="col-12 mb-3 card-title dark:text-slate-300">Productos de la Entrada</h5>
-
-        <label class="form-label dark:text-slate-300">Producto <span style="color:#f00;">*</span></label>
-        <div class="col-12 col-md-9 mb-3">
-            <select name="producto" id="producto_id" class="select form-select">
-                <option selected>Seleccione un producto</option>
-                <?php producto_model::options(); ?>
-            </select>
-        </div>
-        
-        <div class="col-12 col-sm-12 col-md-3 mb-3">
-            <button type="button" name="btn_producto" class="btn btn-success bi bi-plus btn_add">Añadir a la Entrada</button>
-        </div>
-    </div>
     
-    <div class="col-12 col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 mb-1 row m-0">
-        <div class="row justify-content-around">
-            <h5 class="card-title col-12 mb-2 dark:text-slate-300">Lista de productos</h5>
+    <div class="col-12 mb-1 row ">
 
-            <div class="col-12 table-responsive m-0 p-0">
-                <table class="table table-borderless table-striped" id="">
-                    <thead>
-                        <tr>
-                            <th class="col text-center" scope="col">Producto</th>
-                            <th class="col text-center" scope="col">Cantidad</th>
-                            <th class="col text-center" scope="col">Costo Unitario ($)</th>
-                            <th class="col text-center" scope="col"> </th>
-                            <th class="col text-center" scope="col">Quitar</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista_producto"></tbody>
-                </table>
-            </div>
+        <div class="text-secondary fw-bold mb-1 row justify-content-center">
+            <input type="text" minlength="1" maxlength="200" class="w-75 form-control form-control-sm cantidad" name="cantidad[]" onchange="calcular_total();" placeholder="ingresa la cantidad a ingresar" id="cantidad_<?= modeloPrincipal::encryptionId($query["id_producto"]) ?>" required>
+        </div>
+
+        <div class="text-secondary fw-bold mb-1 row justify-content-center">
+            <input type="text" maxlength="8" class="w-75 form-control form-control-sm precio_unidad_dolar text-end" onchange="convertir_usd_a_bs('<?= modeloPrincipal::encryptionId($query['id_producto']) ?>'); calcular_total();" name="precio_unidad_dolar[]" placeholder="ingresa el Precio por unidad en $" id="precio_unidad_dolar_<?= modeloPrincipal::encryptionId($query['id_producto']) ?>" required>
+        </div>
+
+        <div class="text-secondary fw-bold mb-1 row justify-content-center">
+            Costo Unitario (Bs)
+            <input type="text" minlength="1" maxlength="100" readonly class="w-75 bg-secondary-subtle form-control form-control-sm precio_unidad_bs text-end" name="precio_unidad_bs[]" placeholder="ingresa el costo unitario (Bs.)" id="precio_unidad_bs_<?= modeloPrincipal::encryptionId($query["id_producto"]) ?>" required>
+        </div>
+        <div class="text-secondary fw-bold mb-1 row justify-content-center">
+            Precio Venta ($)
+            <input type="text" minlength="1" maxlength="10" readonly class="w-75 text-end bg-secondary-subtle input form-control form-control-sm" name="precio_venta_dolar[]" placeholder="ingresa el precio de venta ($)" id="precio_venta_dolar_<?= modeloPrincipal::encryptionId($query["id_producto"]) ?>" required>
         </div>
     </div>
 

@@ -1,17 +1,40 @@
+
 function obtener_precio_dolar_auto() {
+        
+    const btn_update_dolar_auto = document.getElementById("btn_update_dolar_auto");
+
+    Swal.fire({
+        title: "Procesando...",
+        text: "",
+        allowOutsideClick: false,
+        didOpen: () => {  Swal.showLoading(); }
+    });
+
 	$.ajax({
         data:  '',
-        url:   '../include/obtener_precio_dolar.php',
+        url:   './inc/obtener_precio_dolar.php',
         type:  'get',
         dataType: 'JSON',
+        error: function () {
+
+            Swal.close();
+
+            Swal.fire({
+                title: "No hay conexión a internet",
+                text: "La actualización de la tasa debe ser manual",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    if (btn_update_dolar_auto) { btn_update_dolar_auto.click(); }
+                }
+            });
+
+        },
         success: function (datos) {
-			if (datos.existe == 1) {
+            if (datos.existe == 1) {
+                Swal.close();
 				document.getElementById('tasa_dolar').innerText = datos.usd_price_bs;
 				guardar_precio_dolar_auto(parseFloat(datos.usd_price_bs));
 			}
-        },
-        error: function () {
-			Swal.fire("Ocurrio un error!","Ocurrido un error al procesar tu solicitud, por favor revise su conexión a internet he intente nuevamente o actualice la tasa de manera manual.","error");
         }
     });
 }
