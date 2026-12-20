@@ -28,10 +28,8 @@ $cards = [
             </div>
 
             <div class="text-center mb-2">
-                <button em_url="<?= $value[3]; ?>" 
-                    em_title="<?= $value[4]; ?>"
-                    em_icon="<?= $value[0]; ?>"
-                    em_trigger="list"
+                <button em_url="<?= $value[3]; ?>" em_title="<?= $value[4]; ?>" 
+                    em_icon="<?= $value[0]; ?>" em_trigger="list"
                     data-bs-toggle="modal"
                     data-bs-target="#em_lists"
                     class="em_trigger text-sm rounded-2xl btn btn-secondary">

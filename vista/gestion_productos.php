@@ -137,12 +137,20 @@ if ($permiso_productos) {  ?>
                 // mostrar u ocultar el campo de datos del proveedor segun el tipo de compra seleccionado
                 const dataBuyEntries = () => {
                     const tipoCompra = document.querySelector('#tipo_compra_id').value;
-                    const datProvider = document.querySelector('#datProvider');
-
-                    if (tipoCompra === 'compra_proveedor' && datProvider.classList.contains('d-none')) {
-                        datProvider.classList.remove('d-none');
+                    const datProvider = document.querySelectorAll('.datProvider');
+                    
+                    if (tipoCompra === 'compra_proveedor') {
+                        datProvider.forEach((div) => {
+                            if (div.classList.contains('d-none')) {
+                                div.classList.remove('d-none');
+                            }
+                        });
                     }else{
-                        datProvider.classList.add('d-none');
+                        datProvider.forEach((div) => {
+                            if (!div.classList.contains('d-none')) {
+                                div.classList.add('d-none');
+                            }
+                        });
                     }
                 };
 
@@ -150,6 +158,8 @@ if ($permiso_productos) {  ?>
             </script>
 
             <script type="text/javascript" src="./js/products/add_to_list.js"></script>
+
+            <script src="./js/convertir_dolar_bs.js"></script>
 
             <?php 
                 require_once "./modal/plantillaModalCustom.php"; 

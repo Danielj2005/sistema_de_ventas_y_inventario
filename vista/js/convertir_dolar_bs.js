@@ -3,20 +3,11 @@ function convertir_usd_a_bs (id_precio_dolar) {
     let tasa = document.getElementById('tasa_dolar').textContent.replace(",",".");
     // tasa = parseFloat(tasa);
 
-    const precios_venta_dolar = document.getElementById(`precio_venta_dolar_${id_precio_dolar}`);
-    const precio_bs = document.getElementById(`precio_unidad_bs_${id_precio_dolar}`);
-    const precio_dolar = document.getElementById(`precio_unidad_dolar_${id_precio_dolar}`).value;
+    const costoUnitarioDolar = document.getElementById(`precio_unidad_dolar_${id_precio_dolar}`).value;
+    const costoUnitarioBs = document.getElementById(`precio_unidad_bs_${id_precio_dolar}`);
 
-    const precio = precio_dolar * tasa;
-    precio_bs.value = parseFloat(precio).toFixed(2);
-    
-    let porcentaje_iva = precio_dolar * IVA;
-    let margen_de_ganancia = precio_dolar * PORCENTAJE_GANANCIA;
-    let precio_venta = parseFloat(precio_dolar) + parseFloat(margen_de_ganancia);
-
-    precio_venta = (parseFloat(precio_venta) + parseFloat(porcentaje_iva)).toFixed(2);
-
-    precios_venta_dolar.value = precio_venta;
+    const precio = costoUnitarioDolar * tasa;
+    costoUnitarioBs.value = parseFloat(precio).toFixed(2);
 }
 
 function calcular_total () {
@@ -34,7 +25,6 @@ function calcular_total () {
     const totalBolivar = document.getElementById('totalBolivar');
 
     const input_dolar = document.querySelector(".totalDolar");
-    const input_bolivar = document.querySelector(".totalBolivar");
 
     let total_dolar = 0;
     let cantidad = 0;
@@ -48,5 +38,4 @@ function calcular_total () {
     totalBolivar.textContent = formatNumber(total_dolar * tasa);
     
     input_dolar.value = parseFloat(total_dolar).toFixed(2);
-    input_bolivar.value = parseFloat(total_dolar * tasa).toFixed(2);
 }

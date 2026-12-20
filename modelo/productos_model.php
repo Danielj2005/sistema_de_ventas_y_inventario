@@ -262,7 +262,7 @@ class producto_model extends modeloPrincipal {
                 </td>
                 <td class="col text-center">
                     <button em_url="../api/products/upload_stock.php?UID=<?= $idSecure ?>" 
-                        em_title="Cargar stock" em_size="modal-fullscreen"
+                        em_title="Cargar stock" em_size="modal-md"
                         em_icon="bi-upload"
                         data-bs-toggle="modal"
                         data-bs-target="#em_lists"

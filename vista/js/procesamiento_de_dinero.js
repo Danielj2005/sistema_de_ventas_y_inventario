@@ -90,7 +90,7 @@ function add_iva(sub_total_bs,sub_total_dolar){
 }
 
 
-const formatNumber = (number) => {
+function  formatNumber (number)  {
     let num = number.toLocaleString(undefined, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,

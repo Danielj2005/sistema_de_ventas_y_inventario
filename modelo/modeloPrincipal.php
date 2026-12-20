@@ -311,11 +311,11 @@ class modeloPrincipal {
     }
     
     public static function obtener_id_precio_dolar(){
-        $precio_dolar_actual = modeloPrincipal::consultar("SELECT MAX(id_dolar) AS id FROM dolar");
+        $precio_dolar_actual = modeloPrincipal::consultar("SELECT id_dolar, MAX(dolar) AS id FROM dolar");
         if(mysqli_num_rows($precio_dolar_actual) < 1) {
             return 0;
         }else{
-            $precio_dolar_actual = mysqli_fetch_array($precio_dolar_actual)['id'];
+            $precio_dolar_actual = mysqli_fetch_array($precio_dolar_actual);
             return $precio_dolar_actual;
         }
     }

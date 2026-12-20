@@ -35,8 +35,7 @@
 
 <script type="text/javascript" src="./js/SendForm.js"></script> <!-- procesamiento de peticiones CRUD del usuario -->
 <script type="text/javascript" src="./js/buscar_proveedor.js"></script> <!--  script para llamar la información de un proveedor -->
-<script type="text/javascript" src="./js/buscar_datos_cliente.js"></script> <!--  script para llamar la información de un cliente -->
-<script type="text/javascript" src="./js/procesamiento_de_dinero.js"></script> <!-- script para calcular los montos totales de un producto -->
+<script type="text/javascript" src="./js/buscar_datos_cliente.js"></script>
 <script type="text/javascript" src="./js/cerrar_sesion.js"></script> <!-- script para cerrar sesion -->
 
 <script type="text/javascript" src="./js/añadir_elemento_lista.js"></script>

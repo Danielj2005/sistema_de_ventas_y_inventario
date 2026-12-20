@@ -93,7 +93,7 @@ class alert_model {
             "¡Registro Exitoso!",
             "Los datos se Registraron Correctamente",
             "success", 
-            "document.getElementById('btnCloseModal').click();");
+            "document.getElementById('em_btn_close').click();");
         
     }
     public static function alert_reg_error(){
