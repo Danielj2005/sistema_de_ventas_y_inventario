@@ -162,10 +162,10 @@ $precio = $query['precio_venta'] < 1 ? " $0" : $query['precio_venta']."$";
         
         <input id="total_Dolar" type="hidden" class="totalDolar" name="totalDolar">
 
-        <table class="dark:bg-slate-300 rounded-2xl table table-striped table-borderless overflow-x-auto">
+        <table class="dark:bg-slate-300 bg-slate-300 rounded-2xl table table-striped table-borderless overflow-x-auto">
             <tbody>
                 <tr class="">
-                    <td class="text-xl text-center col">Total ($): <strong> <span id="totalDolar">0</span> </strong></td> 
+                    <td class="text-lg text-center col">Total ($): <strong> <span id="totalDolar">0</span> </strong></td> 
                     <td class="text-lg text-center col">Total (Bs.): <strong> <span id="totalBolivar">0</span> </strong></td> 
                 </tr>
             </tbody>

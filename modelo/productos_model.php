@@ -355,7 +355,7 @@ class producto_model extends modeloPrincipal {
     public static function productos_compra_a_proveedores ($id) {
         $id_producto = modeloPrincipal::limpiar_cadena($id);
 
-        $consulta = modeloPrincipal::consultar("SELECT P.id_producto, P.codigo, P.nombre_producto, P.stock_actual,
+        $consulta = modeloPrincipal::consultar("SELECT P.id_producto, P.codigo, P.nombre_producto, P.stock_actual, P.precio_venta,
             PS.cantidad AS presentacion, R.nombre AS representacion,
             M.nombre AS marca,
             C.nombre AS categoria
@@ -371,52 +371,59 @@ class producto_model extends modeloPrincipal {
                 
             $color_stock = self::asignar_color_segun_stock($mostrar["stock_actual"]);  
             ?>
+                <div  id="tr_<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>" class="border dark:border-slate-400 w-full text-center bg-[#fff] dark:bg-slate-800 rounded-2xl">
 
-                <tr id="tr_producto_<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>" >
-                    <td class="col text-start w-25" scope="col">
-                        <p class="text-secondary fw-bold mb-1">
-                            Código: <?= $mostrar["codigo"] ?>
-                        </p>
-                        <p class="text-primary fw-bold mb-1">
-                            <?= $mostrar["nombre_producto"] . ' - ' . $mostrar["marca"] ?>
-                        </p>
-                        <small class="d-block text-muted">
-                            Formato: <?= $mostrar["presentacion"] . ' / ' . $mostrar["representacion"] ?>
-                        </small>
-                        <p class="fst-italic mb-0 <?= $color_stock ?>">
-                            Stock actual: <?= $mostrar["stock_actual"] ?> unidades
-                        </p>
-                        
-                        <input type="hidden" name="id_producto[]" value="<?= modeloPrincipal::encryptionId($mostrar["id_producto"]); ?>" required>
-                    </td>
-                    
-                    <td class="col text-center" scope="col">
-                        <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                            <input type="text" minlength="1" maxlength="200" class="w-75 form-control form-control-sm cantidad" name="cantidad[]" onchange="calcular_total();" placeholder="ingresa la cantidad a ingresar" id="cantidad_<?= modeloPrincipal::encryptionId($mostrar["id_producto"]) ?>" required>
-                        </div>
-                    </td>
-                    
-                    <td class="col text-center" scope="col">
-                        <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                            <input type="text" maxlength="8" class="w-75 form-control form-control-sm precio_unidad_dolar text-end" onchange="convertir_usd_a_bs('<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>'); calcular_total();" name="precio_unidad_dolar[]" placeholder="ingresa el Precio por unidad en $" id="precio_unidad_dolar_<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>" required>
-                        </div>
-                    </td>
-                    
-                    <td class="col text-center" scope="col">
-                        <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                            Costo Unitario (Bs)
-                            <input type="text" minlength="1" maxlength="100" readonly class="w-75 bg-secondary-subtle form-control form-control-sm precio_unidad_bs text-end" name="precio_unidad_bs[]" placeholder="ingresa el costo unitario (Bs.)" id="precio_unidad_bs_<?= modeloPrincipal::encryptionId($mostrar["id_producto"]) ?>" required>
-                        </div>
-                        <div class="text-secondary fw-bold mb-1 row justify-content-center">
-                            Precio Venta ($)
-                            <input type="text" minlength="1" maxlength="10" readonly class="w-75 text-end bg-secondary-subtle input form-control form-control-sm" name="precio_venta_dolar[]" placeholder="ingresa el precio de venta ($)" id="precio_venta_dolar_<?= modeloPrincipal::encryptionId($mostrar["id_producto"]) ?>" required>
-                        </div>
-                    </td>
 
-                    <td class="text-center col" scope="col">
-                        <button type="button" class="btn btn-danger bi bi-trash" onclick="quitar_elemento('tr_producto_<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>')"></button>
-                    </td>
-                </tr>
+                    
+                    <input type="hidden" name="id_producto[]" value="<?= modeloPrincipal::encryptionId($mostrar["id_producto"]); ?>" required>
+                    
+                    <details class="group/dropdown">
+                        <summary class="gap-2 flex items-center justify-between px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-100 dark:text-slate-300 dark:hover:bg-slate-800/60 transition-all cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                            <i class="bi bi-box-seam-fill text-lg dark:text-slate-400 group-open/dropdown:text-blue-600 dark:group-open/dropdown:text-blue-400"></i>
+                            <div> </div> 
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="text-md"><?= $mostrar["codigo"] ?></span>
+                                <span class="text-md"><?= $mostrar["nombre_producto"] . ' - ' . $mostrar["marca"] ?></span>
+                                <span class="bg-yellow-500/30 rounded-full px-3"><?= $mostrar["stock_actual"] ?> unidades</span>
+                                <span class="bg-green-500/30 rounded-full px-3">$ <?= $mostrar["precio_venta"] ?></span>
+                                <p class="text-xs text-secondary fw-bold mb-1">Formato: <?= $mostrar["presentacion"] . ' / ' . $mostrar["representacion"] ?></p>
+                                
+                            </div>
+                            <button type="button" class="btn-sm btn btn-danger" onclick="quitar_elemento('<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>')">
+                                <i class="bi bi-trash "></i>
+                                <span class="d-none d-md-block">Quitar</span>
+                            </button>
+
+                            <i class="bi bi-chevron-down text-xs dark:text-gray-400 transition-transform duration-200 group-open/dropdown:rotate-180"></i>
+                        </summary>
+
+                        <ul class="mt-1 space-y-1 pl-3 pr-2 text-start">
+                            <li class="py-2 grid grid-cols-2 md:grid-cols-4 gap-3 ">
+                                            
+                                <div class="text-secondary fw-bold mb-1">
+                                    <label for="" class="text-sm dark:text-slate-300">Cantidad a cargar</label>
+                                    <input type="text" minlength="1" maxlength="200" class="form-control form-control-sm cantidad" name="cantidad[]" onchange="calcular_total();" placeholder="ingresa la cantidad a ingresar" id="cantidad_<?= modeloPrincipal::encryptionId($mostrar["id_producto"]) ?>" required>
+                                </div>
+
+                                <div class="text-secondary mb-1">
+                                    <label for="" class="text-sm dark:text-slate-300">Costo unitario ($)</label>
+                                    <input type="text" maxlength="8" class="form-control form-control-sm precio_unidad_dolar text-end" onchange="convertir_usd_a_bs('<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>'); calcular_total();" name="precio_unidad_dolar[]" placeholder="ingresa el Precio por unidad en $" id="precio_unidad_dolar_<?= modeloPrincipal::encryptionId($mostrar['id_producto']) ?>" required>
+                                </div>
+                                <div class="text-secondary mb-1">
+                                    <label for="" class="text-sm dark:text-slate-300">Costo unitario (Bs)</label>
+                                    
+                                    <input type="text" minlength="1" maxlength="100" readonly class="bg-secondary-subtle form-control form-control-sm precio_unidad_bs text-end" name="precio_unidad_bs[]" placeholder="ingresa el costo unitario (Bs.)" id="precio_unidad_bs_<?= modeloPrincipal::encryptionId($mostrar["id_producto"]) ?>" required>
+                                </div>
+
+                                <div class="text-secondary fw-bold mb-1">
+                                    <label class="text-sm  dark:text-slate-300">Precio Venta ($)</label>
+                                    
+                                    <input type="text" minlength="1" maxlength="10" class="text-end input form-control form-control-sm" name="precio_venta_dolar[]" placeholder="ingresa el precio de venta ($)" id="precio_venta_dolar_<?= modeloPrincipal::encryptionId($mostrar["id_producto"]) ?>" required>
+                                </div>
+                            </li>
+                        </ul>
+                    </details>
+                </div>
 
             <?php
         }

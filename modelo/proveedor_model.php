@@ -134,10 +134,6 @@ class proveedor_model extends modeloPrincipal {
     
         $consulta = modeloPrincipal::consultar("SELECT * FROM proveedor");
         
-        $l_proveedores = modeloPrincipal::verificar_permisos_requeridos(['l_proveedores']);
-        $m_proveedores = modeloPrincipal::verificar_permisos_requeridos(['m_proveedores']);
-        $h_proveedores = modeloPrincipal::verificar_permisos_requeridos(['h_proveedores']);
-
         // se guardan los datos en un array y se imprime
         while ( $mostrar = mysqli_fetch_array($consulta)) { 
             $haveHistorial = self::validar_existe_historial ($mostrar["id_proveedor"]);
@@ -147,81 +143,80 @@ class proveedor_model extends modeloPrincipal {
             ?>    
             <tr>
                 <td class="col text-center"></td>
-                <td class="col text-center"><?= $mostrar["cedula_rif"]; ?></td>
-                <td class="col text-center"><?= $mostrar["nombre"]; ?></td>
+                <td class="col text-start">
+                    <p class="text-secondary fw-bold">C.I./RIF: <?= $mostrar["cedula_rif"] ?> </p>
+                    <p class=""><?= $mostrar["nombre"] ?> </p>
+                    <small class="d-block text-muted">Correo: <?= $mostrar["correo"]  ?>
+                    </small>
+                    <small class="d-block text-muted"> <span class="">Teléfono:</span> <?= $mostrar["telefono"] ?> </small>
+                    <small class="d-block text-muted"> <span class="">Dirección:</span> <?= $mostrar["direccion"] ?> </small>
+                    
+                </td>
 
-                <?php if ($l_proveedores == '1') { ?>
+                <td class="col text-center">
+                    <button type="submit" em_url="../api/proveedor/edit_proveedor.php?UID=<?= $encryptionId ?>" em_title="Modificar Proveeedor" 
+                        em_icon="bi-pencil-square"
+                        data-bs-toggle="modal" data-bs-target="#em_lists" 
+                        class="em_trigger btn-sm btn btn-warning">
+                            <i class="bi bi-pencil-square"></i> 
+                    </button>
+                </td>
+                
+                <td class="col text-center">
+                    <div class="flex flex-wrap gap-3 items-center justify-center">
 
-                    <td class="col text-center">
-                        <button modal="proveedorDetalles" type="submit" value="<?= $encryptionId ; ?>" data-bs-toggle="modal" data-bs-target="#modal" class="btn_modal btn btn-info bi bi-eye"></button>
-                    </td>
-
-                <?php } ?>
-
-                <?php if ($m_proveedores == '1') { ?>
-                    <td class="col text-center">
-                        <button modal="proveedorModificar" value="<?= $encryptionId ; ?>" type="submit" data-bs-toggle="modal" data-bs-target="#modal" class="btn_modal btn btn-warning <?= ICONO_MODIFICAR ?>"></button>
-                    </td>
-                <?php } ?>
-
-                <?php if ($h_proveedores == '1') { ?>
-
-                    <td class="col text-center">
-                        <div class="m-0 row justify-content-center align-items-center">
-
-                            <button 
-                                modal="proveedorHistorial" 
-                                value="<?= $encryptionId ; ?>" 
-                                <?= $haveHistorial > 0 ?  'data-bs-toggle="modal" data-bs-target="#modal"' : '' ?> 
-                                class="btn col col-auto bi <?= $haveHistorial > 0 ? "btn_modal bi-eye btn-info" : "btn-dark alert-history bi-eye-slash" ?>">
+                        <button 
+                            modal="proveedorHistorial" 
+                            value="<?= $encryptionId ; ?>" 
+                            <?= $haveHistorial > 0 ?  'data-bs-toggle="modal" data-bs-target="#modal"' : '' ?> 
+                            class="btn col col-auto bi <?= $haveHistorial > 0 ? "btn_modal bi-eye btn-info" : "btn-dark alert-history bi-eye-slash" ?>">
+                        </button>
+                        
+                        <div class="dropstart col col-auto">
+                            <button class="<?= $haveHistorial > 0 ? " btn-primary" : "btn-dark alert-history" ?> col-12 col btn col-auto bi bi-three-dots-vertical" type="button" <?= $haveHistorial > 0 ? 'data-bs-toggle="dropdown" aria-expanded="false"' : "" ?> >
+                                <span>PDF</span>
+                                <i class="bi bi-file-earmark-arrow-down"></i>
                             </button>
-                            
-                            <div class="dropstart col col-auto">
-                                <button class="<?= $haveHistorial > 0 ? " btn-primary" : "btn-dark alert-history" ?> col-12 col btn col-auto bi bi-three-dots-vertical" type="button" <?= $haveHistorial > 0 ? 'data-bs-toggle="dropdown" aria-expanded="false"' : "" ?> >
-                                    <span>PDF</span>
-                                    <i class="bi bi-file-earmark-arrow-down"></i>
-                                </button>
 
-                                <ul class="dropdown-menu" style="width: 20rem;">
+                            <ul class="dropdown-menu" style="width: 20rem;">
 
-                                    <li class="p-2 text-center">
-                                        <form target="_blank" action="./reportes/historial_proveedor.php" method="post">
-                                            <input type="hidden" value="<?= $encryptionId ; ?>" name="UID">
-                                            <button type="submit" class="btn bi bi-file-text btn-outline-success"> Exportar todas las compras</button>
-                                        </form>
-                                    </li>
-                                    <li> <hr class="dropdown-divider"> </li>
-                                    <li> <hr class="dropdown-divider"> </li>
+                                <li class="p-2 text-center">
+                                    <form target="_blank" action="./reportes/historial_proveedor.php" method="post">
+                                        <input type="hidden" value="<?= $encryptionId ; ?>" name="UID">
+                                        <button type="submit" class="btn bi bi-file-text btn-outline-success"> Exportar todas las compras</button>
+                                    </form>
+                                </li>
+                                <li> <hr class="dropdown-divider"> </li>
+                                <li> <hr class="dropdown-divider"> </li>
 
-                                    <li class="p-0 text-center">
-                                        <label class="dropdown-item">Exportar Lista de las compras por Fecha</label>
+                                <li class="text-center">
+                                    <label class="dropdown-item">Exportar Lista de las compras por Fecha</label>
 
-                                        <form action="./reportes/historial_por_fechas_proveedor.php" method="post" class="p-1 row" id="<?= $alterarId; ?>" target="_blank">
-                                            <input form="<?= $alterarId; ?>" type="hidden" value="<?= $encryptionId ; ?>" name="UID">
+                                    <form action="./reportes/historial_por_fechas_proveedor.php" method="post" class="p-1 row" id="<?= $alterarId; ?>" target="_blank">
+                                        <input form="<?= $alterarId; ?>" type="hidden" value="<?= $encryptionId ; ?>" name="UID">
 
-                                            <div class="input-group mb-1 justify-content-center">
-                                                <label class="input-group-text text-start control-label">Fecha de Inicio <span class="text-danger">*</span></label>
-                                                <input form="<?= $alterarId; ?>" onchange="validateDate(`<?= $alterarId; ?>`)" class="reportDates form-control" type="date" id="fechaReporteInicio_<?= $alterarId; ?>" name="fechaReporteInicio">
-                                            </div>
-                                            
-                                            <div class="input-group mb-1 justify-content-center">
-                                                <label class="input-group-text text-start control-label">Fecha de Fin<span class="text-danger">*</span></label>
-                                                <input form="<?= $alterarId; ?>" onchange="validateDate(`<?= $alterarId; ?>`)" class="reportDates form-control" value="<?= date('Y-m-d') ?>" type="date" id="fechaReporteFin_<?= $alterarId; ?>" name="fechaReporteFin">
-                                            </div>
-                                            
-                                            <div class="input-group mb-1 justify-content-center">
-                                                <p class="showThis_<?= $alterarId; ?> bg-danger-light text-danger p-2 d-none" id="mensajefechaReporteInicio" style="width: fit-content;">La fecha de inicio no puede ser mayor a la fecha de fin y ninguno puede ser mayor a la fecha actual.</p>
-                                            </div>
-                                            <div class="col-12 col-sm-12 col-md-12 mb-1 text-center">
-                                                <button form="<?= $alterarId; ?>" type="submit" class="d-none btn btn-outline-success bi bi-file-text" id="btnReportesFechas_<?= $alterarId; ?>">&nbsp; Generar Reporte</button>
-                                            </div>
-                                        </form>
-                                    </li>
-                                </ul>
-                            </div>
+                                        <div class="input-group mb-1 justify-content-center">
+                                            <label class="input-group-text text-start control-label">Fecha de Inicio <span class="text-danger">*</span></label>
+                                            <input form="<?= $alterarId; ?>" onchange="validateDate(`<?= $alterarId; ?>`)" class="reportDates form-control" type="date" id="fechaReporteInicio_<?= $alterarId; ?>" name="fechaReporteInicio">
+                                        </div>
+                                        
+                                        <div class="input-group mb-1 justify-content-center">
+                                            <label class="input-group-text text-start control-label">Fecha de Fin<span class="text-danger">*</span></label>
+                                            <input form="<?= $alterarId; ?>" onchange="validateDate(`<?= $alterarId; ?>`)" class="reportDates form-control" value="<?= date('Y-m-d') ?>" type="date" id="fechaReporteFin_<?= $alterarId; ?>" name="fechaReporteFin">
+                                        </div>
+                                        
+                                        <div class="input-group mb-1 justify-content-center">
+                                            <p class="showThis_<?= $alterarId; ?> bg-danger-light text-danger p-2 d-none" id="mensajefechaReporteInicio" style="width: fit-content;">La fecha de inicio no puede ser mayor a la fecha de fin y ninguno puede ser mayor a la fecha actual.</p>
+                                        </div>
+                                        <div class="col-12 col-sm-12 col-md-12 mb-1 text-center">
+                                            <button form="<?= $alterarId; ?>" type="submit" class="d-none btn btn-outline-success bi bi-file-text" id="btnReportesFechas_<?= $alterarId; ?>">&nbsp; Generar Reporte</button>
+                                        </div>
+                                    </form>
+                                </li>
+                            </ul>
                         </div>
-                    </td>
-                <?php } ?>
+                    </div>
+                </td>
             </tr>
         <?php } 
     }

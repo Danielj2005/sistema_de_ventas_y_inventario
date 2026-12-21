@@ -8,13 +8,14 @@
 <script type="text/javascript" src="./js/datatable/dataTables.bootstrap5.min.js"></script>
 <script type="text/javascript" src="./js/datatable/initializerDataTable.js"></script>
 
-<!-- alerts -->
-<script type="text/javascript" src="./js/alerts/historySupplierAlert.js"></script>
-
 <!-- // libraries -->
 <script type="text/javascript" src="./js/libraries/select2.min.js"></script> <!-- libreria selec2 -->
 <script type="text/javascript" src="./js/libraries/toastify.js"></script> <!-- script para import la libreria de alertas toastify -->
 <script type="text/javascript" src="./js/libraries/sweetalert2.min.js"></script>
+
+<!-- alerts -->
+<script type="text/javascript" src="./js/alerts/toastAlert.js"></script>
+<script type="text/javascript" src="./js/alerts/historySupplierAlert.js"></script>
 
 <!-- Vendor JS Files -->
 <script type="text/javascript" src="assets/vendor/apexcharts/apexcharts.min.js"></script>
@@ -44,9 +45,11 @@
 <script type="text/javascript" src="./js/buscar_datos_cliente.js"></script> <!--  script para llamar la información de un cliente -->
 <script type="text/javascript" src="./js/procesamiento_de_dinero.js"></script> <!-- script para calcular los montos totales de un producto -->
 <script type="text/javascript" src="./js/cerrar_sesion.js"></script> <!-- script para cerrar sesion -->
-<script type="text/javascript" src="js/easy_modal_v1.js"></script>
+<script type="text/javascript" src="./js/easy_modal_v1.js"></script>
 
 <script type="text/javascript">
     // inicializar la librerias 
     $('.SelectTwo').select2();
 </script>
+
+<?php require_once "./inc/update_dolar.php"; ?>

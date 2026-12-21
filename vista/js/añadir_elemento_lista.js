@@ -1,30 +1,27 @@
 // se obtienen los botones para agregar datos a una lista
 
-const btn_add_element_to_list = document.querySelectorAll('.btn_add');
+const em_addBtn = document.querySelectorAll('.em_addBtn');
+const listElement = new Set();
 
 // se obtienen los selects de productos o servicios
 const selects_element_to_list = document.querySelectorAll('.select');
 
 // funcion para quitar un elemento de una lista 
 function quitar_elemento(id){
-    let tr = document.getElementById(`${id}`);
+    let tr = document.getElementById(`tr_${id}`);
     tr.remove();
+    listElement.delete(id)
     monto_total_productos();
 }
 
 // funcion para validar si un producto o servicio ya se encuentra en la lista
-function validar_existencia(name_select, id_tr) {
-    const rows = document.querySelectorAll(`#lista_${name_select} tr`);
-    let existe = false;
-
-    rows.forEach(row => {
-        if (row.id == `tr_${name_select}_${id_tr}`) {
-            existe = true;
-            return existe; // Exit the forEach loop early if the product exists
+function validar_existencia(id_tr) {
+    listElement.forEach(row => {
+        if (row.value == id_tr) {
+            return true;
         }
     });
-
-    return existe;
+    return false;
 }
 
 const urlAPI = (btnAddName) => {
@@ -56,43 +53,34 @@ const urlAPI = (btnAddName) => {
     }
 };
 
-btn_add_element_to_list.forEach(btn => {
+em_addBtn.forEach(btn => {
 
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('change', (e) => {
         e.preventDefault();
-
-        const MODULO = urlAPI(btn.name);
-
-        //  se inicializan las variables de los selectores de producto o servicio
-        let id_option_selected = null;
-        let name_select = null;
+        let URL_API = "../api/products/"; 
+        let idNormalizado = String(btn.value);
+        let url = btn.getAttribute('em_url') ?? null;
+        let id_tbody = btn.getAttribute('id_tbody') ?? null;
         
-        // const btnName = e.target.name;
-        const btnName = btn.name;
-
-        selects_element_to_list.forEach(selectElement => {
-            // se evalua si el boton de agregar tiene el nombre parecido al del selector de productos o servicios
-
-            if (btnName.includes(selectElement.name)) {
-                id_option_selected = selectElement.value // se extrae la id de la opcion seleccionada
-                name_select = selectElement.name; // se extrae el nombre del selector
-                return;
-            }
-        });
+        if (listElement.has(idNormalizado)) {
+            Swal.fire(
+                "Advertencia!",
+                "El producto o servicio seleccionado ya existe en la lista, Por favor elija otra opción",
+                "warning"
+            );
+            return false;
+        }
 
         $.ajax({
-            data: {'id': id_option_selected, module: MODULO},
-            url:  URL_API,
+            data: {'UID': idNormalizado},
+            url:  URL_API + url,
             type:  'post',
             success:function(valores){
-                if (!validar_existencia(name_select, id_option_selected)) {
-                    $(`#lista_${name_select}`).append(valores);
-                } else {
-                    Swal.fire("Advertencia!","El producto o servicio seleccionado ya existe en la lista, Por favor elija otra opción", "warning");
-                }
+                listElement.add(idNormalizado);
+                $(`#${id_tbody}`).append(valores);
             },
             error: function(){
-                Swal.fire("ocurrio un error!","la solicitud no pudo ser procesada","error");
+                Swal.fire("ocurrio un error!","la solicitud no pudo ser procesada","");
             }
         });
     });

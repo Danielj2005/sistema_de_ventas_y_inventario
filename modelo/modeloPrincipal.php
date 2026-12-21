@@ -5,27 +5,6 @@ $SERVER = __DIR__ ."/../config/SERVER.php";
 
 include_once $SERVER;
 
-
-const NOMBRES_LEGIBLES = [
-    'r_marca' => 'Registrar Nueva Marca',
-    'm_marca' => 'Modificar Marca Existente',
-    'l_marca' => 'Listar Marcas',
-    'r_usuario' => 'Registrar Nuevo Usuario',
-    'm_usuario' => 'Modificar Usuario Existente',
-    'l_usuario' => 'Listar Usuario',
-    'r_rol' => 'Registrar Nuevo Rol',
-    'm_rol' => 'Modificar Rol Existente',
-    'l_rol' => 'Listar Roles',
-    'm_cant_pregunta_seguridad' => 'Modificar Cantidad de Preguntas de Seguridad',
-    'm_tiempo_sesion' => 'Modificar Tiempo Máximo de Sesión',
-    'm_cant_caracteres' => 'Modificar Cantidad Mínima de Caracteres de Contraseña',
-    'm_cant_simbolos' => 'Modificar Cantidad Mínima de Símbolos en Contraseña',
-    'm_cant_num' => 'Modificar Cantidad Mínima de Números en Contraseña',
-    'intentos_inicio_sesion' => 'Modificar Intentos de Inicio de Sesión Fallidos',
-    'v_bitacora' => 'Ver Bitácora (Registro de Actividad)'
-];
-
-
 class modeloPrincipal {
 
 

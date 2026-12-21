@@ -64,10 +64,10 @@ if ($permiso_productos) {  ?>
 
                         <div class="col-12 mb-3 pagetitle text-center">
                             <div class="card bg-[#fff] dark:bg-slate-800 rounded-2xl shadow-xl shadow-black/5 ">
-                                <div class="card-body row p-3">
+                                <div class="card-body p-3">
 									<div class="flex flex-wrap items-center w-100 p-2 text-center gap-3">
                                         <button type="button" 
-                                            class="rounded-2xl btn btn btn-success"
+                                            class="rounded-2xl btn btn-success"
                                             data-bs-toggle="modal" 
                                             data-bs-target="#addProduct">
                                                 <i class="bi bi-plus"></i> Registrar Productos 
@@ -116,11 +116,7 @@ if ($permiso_productos) {  ?>
                                     </div>
                                     
                                     <?php 
-                                    if (!preg_match('/iPhone|Android/i', $userAgent)) {
-                                        require_once "./inc/products/list_desktop.php";
-                                    }else { 
-                                        require_once "./inc/products/list_mobile.php";
-                                    } ?>
+                                        require_once "./inc/products/list_desktop.php"; ?>
                                 </div>
                             </div>
                         </div>
@@ -133,33 +129,13 @@ if ($permiso_productos) {  ?>
 
             <script type="text/javascript">
 
-
-                // mostrar u ocultar el campo de datos del proveedor segun el tipo de compra seleccionado
-                const dataBuyEntries = () => {
-                    const tipoCompra = document.querySelector('#tipo_compra_id').value;
-                    const datProvider = document.querySelectorAll('.datProvider');
-                    
-                    if (tipoCompra === 'compra_proveedor') {
-                        datProvider.forEach((div) => {
-                            if (div.classList.contains('d-none')) {
-                                div.classList.remove('d-none');
-                            }
-                        });
-                    }else{
-                        datProvider.forEach((div) => {
-                            if (!div.classList.contains('d-none')) {
-                                div.classList.add('d-none');
-                            }
-                        });
-                    }
-                };
-
             
             </script>
 
             <script type="text/javascript" src="./js/products/add_to_list.js"></script>
 
             <script src="./js/convertir_dolar_bs.js"></script>
+            <script src="./js/tipo_compra.js"></script>
 
             <?php 
                 require_once "./modal/plantillaModalCustom.php"; 

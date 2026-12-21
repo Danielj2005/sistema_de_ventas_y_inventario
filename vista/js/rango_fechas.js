@@ -12,16 +12,10 @@ function dateValidate(){
 
         if (inputDateStart > inputDateEnd || inputDateStart > dateToday || inputDateEnd > dateToday) {
             msjDate.classList.remove('d-none');
-            
-            btn_enviar.setAttribute('disabled','disabled');
-            btn_enviar.classList.add('btn-outline-secondary');
-            btn_enviar.classList.remove('btn-outline-primary');
+            btn_enviar.classList.add('d-none');
         }else{
             msjDate.classList.add('d-none');
-
-            btn_enviar.classList.remove('btn-outline-secondary');
-            btn_enviar.classList.add('btn-outline-primary');
-            btn_enviar.removeAttribute('disabled');
+            btn_enviar.classList.remove('d-none');
         }
     }
 }
